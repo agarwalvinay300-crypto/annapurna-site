@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Annapurna owner demo (sample data)</title>
+<title>Annapurna owner</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,14 +190,81 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 .sec .sub{color:var(--mu);font-size:14px}
 .sample{font-size:14px;font-weight:600;padding:9px 14px;line-height:1.35}
 
+#gate{min-height:calc(100dvh - 34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){#gate{grid-template-columns:minmax(0,1fr)}}
+#gate .lnk{justify-self:center}
 </style>
 </head>
 <body>
-<div class="sample" role="note">Demo only, with made-up sample data. Nothing you type is saved or sent anywhere. Please don't enter a real PIN.</div>
+<div class="sample" role="note">Owner page. Only the owner's account can open it. The buyers and figures inside are made-up sample data for now.</div>
+
+<section id="gate">
+  <div class="lside">
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(0 32 31) translate(32 31) scale(1) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g>
+<rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
+<ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
+<circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
+    <h1>Run your buyer accounts from one screen</h1>
+    <ul>
+      <li><b>1</b><span>Create buyer accounts with a phone number and PIN</span></li>
+      <li><b>2</b><span>Set each buyer's credit limit and credit days</span></li>
+      <li><b>3</b><span>Upload a bill PDF, or let Tally send bills in</span></li>
+      <li><b>4</b><span>See who owes what, and who is late</span></li>
+    </ul>
+  </div>
+  <div class="lform">
+    <form class="lcard" id="gf" novalidate>
+      <div><h2 id="gh">Owner login</h2><p class="hint" id="ghint">Log in with your email and password.</p></div>
+      <label for="gem" id="gemw">Email
+        <div class="fld"><input id="gem" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com"></div>
+      </label>
+      <label for="gpw" id="gpww">Password
+        <div class="fld"><input id="gpw" type="password" autocomplete="current-password" minlength="8"></div>
+        <span class="otpnote" id="gpwnote" hidden>At least 8 characters. Choose one you don't use anywhere else.</span>
+      </label>
+      <p class="err" id="gerr" role="alert" hidden></p>
+      <p class="okmsg" id="gok" role="status" hidden></p>
+      <button class="btn" id="ggo" type="submit">Log in</button>
+      <button class="btn ghost" id="gnew" type="button">First time? Create your password</button>
+      <button class="lnk" id="gforgot" type="button">Forgot your password?</button>
+    </form>
+  </div>
+</section>
+
+<div id="ownerapp" hidden>
 
 <section id="login">
   <div class="lside">
-    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Kitchen supplies · Guwahati</small></span></div>
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(0 32 31) translate(32 31) scale(1) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g>
+<rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
+<ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
+<circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Kitchen supplies · Guwahati</small></span></div>
     <h1 id="lh1">Your Annapurna account, in one place</h1>
     <ul id="lul">
       <li><b>1</b><span>Every bill by date, with what was in it</span></li>
@@ -219,7 +286,7 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
       <p class="err" id="lerr" hidden></p>
       <button class="btn" id="lgo" type="submit">Log in</button>
       <button class="btn ghost" id="demo" type="button">Skip and see sample account</button>
-      <p class="help" id="lhelp" hidden>Forgot your PIN, not registered yet, or changed your number? Call Annapurna on +91 98641 36148 and we'll sort it out.</p>
+      <p class="help" id="lhelp">Forgot your PIN, not registered yet, or changed your number? Call Annapurna on +91 98641 36148 and we'll sort it out.</p>
       <p class="otpnote">Later, buyers could log in with an SMS code (OTP) instead of a PIN.</p>
     </form>
   </div>
@@ -227,7 +294,23 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 
 <section id="dash" hidden>
   <header><div class="hrow">
-    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Buyer account</small></span></div>
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(0 32 31) translate(32 31) scale(1) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g>
+<rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
+<ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
+<circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Buyer account</small></span></div>
     <button class="lnk" id="out" type="button">Log out</button>
   </div></header>
   <main>
@@ -277,7 +360,23 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 
 <section id="seller" hidden>
   <header><div class="hrow">
-    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g><g transform="rotate(0 32 31) translate(32 31) scale(1) translate(-32 -31)">
+<path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
+<ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
+<ellipse cx="29.6" cy="21.8" rx="1.9" ry="3.1" transform="rotate(-30 29.6 21.8)"/><ellipse cx="34.4" cy="21.8" rx="1.9" ry="3.1" transform="rotate(30 34.4 21.8)"/></g>
+<rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
+<ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
+<circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
     <button class="lnk" id="sout" type="button">Log out</button>
   </div></header>
   <main>
@@ -304,6 +403,7 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 </section>
 
 <div class="shade" id="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shh" id="sheet"></div></div>
+</div>
 <script>
 {
 // ---------- sample data (made up) ----------
@@ -669,12 +769,100 @@ $("sheet").addEventListener("input", e => { if (e.target.id === "udate") updDue(
 $("blist").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) manage(+b.dataset.id); });
 $("newb").addEventListener("click", create);
 $("upb").addEventListener("click", upload);
-$("sout").addEventListener("click", () => show("login"));
+$("sout").addEventListener("click", () => { if (window.annapurnaSignOut) window.annapurnaSignOut(); });
 
-$("out").addEventListener("click", () => setRole("seller"));
+$("out").addEventListener("click", () => show("seller"));
 setRole("seller");
-show("login");
+show("seller");
 }
+</script>
+<script src="supabase.js"></script>
+<script>
+(() => {
+const SUPABASE_URL = "https://niautbvpfwtkvvrnfrhh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yq1Fb_btlqIuXKvZ2flo1w_8trM6_KF"; // publishable key, safe in the browser
+const here = location.origin + location.pathname;
+const $ = id => document.getElementById(id);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let mode = "login", loaded = false;
+
+const MODES = {
+  login: {h: "Owner login", hint: "Log in with your email and password.", go: "Log in", pw: true, em: true, note: false, ac: "current-password"},
+  signup: {h: "Create your owner password", hint: "Use the email of your Supabase account. We'll email you a link to confirm it.", go: "Create password", pw: true, em: true, note: true, ac: "new-password"},
+  forgot: {h: "Reset your password", hint: "Enter your email and we'll send you a link to set a new password.", go: "Send reset link", pw: false, em: true, note: false},
+  reset: {h: "Set a new password", hint: "Type your new password below.", go: "Save new password", pw: true, em: false, note: true, ac: "new-password"}
+};
+function setMode(m) {
+  mode = m; const M = MODES[m];
+  $("gh").textContent = M.h; $("ghint").textContent = M.hint; $("ggo").textContent = M.go;
+  $("gpww").hidden = !M.pw; $("gemw").hidden = !M.em; $("gpwnote").hidden = !M.note;
+  if (M.ac) $("gpw").setAttribute("autocomplete", M.ac);
+  $("gnew").textContent = m === "login" ? "First time? Create your password" : "Back to login";
+  $("gforgot").hidden = m !== "login";
+  msg("", ""); $("gpw").value = "";
+}
+function msg(err, ok) {
+  $("gerr").textContent = err; $("gerr").hidden = !err;
+  $("gok").textContent = ok; $("gok").hidden = !ok;
+}
+function busy(on) { $("ggo").disabled = on; $("gnew").disabled = on; }
+function nice(e) {
+  const c = e && (e.code || ""), m = (e && e.message) || "Something went wrong. Please try again.";
+  if (c === "invalid_credentials") return "That email and password don't match. Please try again.";
+  if (c === "email_not_confirmed") return "Please confirm your email first, using the link Supabase sent you.";
+  if (c === "email_address_not_authorized") return "For now, Supabase can only email the address on your Supabase account. Please use that email.";
+  if (c === "over_email_send_rate_limit") return "Too many emails were sent in the last hour. Please try again later.";
+  if (c === "weak_password") return "Please choose a longer, stronger password.";
+  return m;
+}
+
+async function openApp() {
+  if (loaded) return;
+  busy(true); msg("", "Opening your dashboard…");
+  const {data: ok, error: e1} = await sb.rpc("claim_owner");
+  if (e1 || !ok) {
+    await sb.auth.signOut(); busy(false);
+    msg(e1 ? nice(e1) : "This account isn't the owner of this page.", ""); return;
+  }
+  busy(false); msg("", "");
+  loaded = true;
+  $("gate").hidden = true; $("ownerapp").hidden = false; window.scrollTo(0, 0);
+}
+window.annapurnaSignOut = async () => { await sb.auth.signOut(); location.replace(here); };
+
+$("gf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("gem").value.trim(), password = $("gpw").value;
+  if (MODES[mode].em && !/^\S+@\S+\.\S+$/.test(email)) return msg("Please enter your email.", "");
+  if (MODES[mode].pw && password.length < 8) return msg("Your password needs at least 8 characters.", "");
+  busy(true); msg("", "");
+  let r;
+  if (mode === "login") {
+    r = await sb.auth.signInWithPassword({email, password});
+    if (!r.error) { $("gpw").value = ""; busy(false); return openApp(); }
+  } else if (mode === "signup") {
+    r = await sb.auth.signUp({email, password, options: {emailRedirectTo: here}});
+    if (!r.error) { setMode("login"); $("gem").value = email; busy(false);
+      if (r.data && r.data.session) return openApp();
+      return msg("", "Check your email for a link from Supabase and tap it to confirm. Then come back to this page and log in."); }
+  } else if (mode === "forgot") {
+    r = await sb.auth.resetPasswordForEmail(email, {redirectTo: here});
+    if (!r.error) { busy(false); return msg("", "If that email has an owner account, a reset link is on its way. Open it on this device."); }
+  } else if (mode === "reset") {
+    r = await sb.auth.updateUser({password});
+    if (!r.error) { $("gpw").value = ""; busy(false); setMode("login"); msg("", "Password saved."); return openApp(); }
+  }
+  busy(false); msg(nice(r.error), "");
+});
+$("gnew").addEventListener("click", () => setMode(mode === "login" ? "signup" : "login"));
+$("gforgot").addEventListener("click", () => setMode("forgot"));
+
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") { setMode("reset"); return; }
+  if (session && mode !== "reset" && (event === "INITIAL_SESSION" || event === "SIGNED_IN")) setTimeout(openApp, 0);
+});
+setMode("login");
+})();
 </script>
 </body>
 </html>

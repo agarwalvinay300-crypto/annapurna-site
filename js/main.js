@@ -84,6 +84,62 @@ shelf.addEventListener('click', e => { const b = e.target.closest('.item'); if (
  reset.addEventListener('click', () => { got.length = 0; render(); live.textContent = 'Basket emptied.'; });
  render();
 }
+/* quotation list: buyers add catalog items, set quantity and brand, and send one tidy list on WhatsApp */
+const QUNITS = ['kg','quintal','bag','litre','tin','packet','box','piece','dozen'];
+const QS = 'annapurna-quote';
+let QL = []; try { QL = JSON.parse(localStorage.getItem(QS) || '[]').filter(x => x && x.n); } catch (e) { QL = []; }
+const qsave = () => { try { localStorage.setItem(QS, JSON.stringify(QL)); } catch (e) {} };
+const inQ = n => QL.some(x => x.n === n);
+const qunit = n => /oil|ghee|dalda|vinegar|sauce|phenyl|cleaner/i.test(n) ? 'litre' : /tea|masala|powder|salt|soap|tissue|foil|wrap|cup|plate|spoon|box|bag/i.test(n) ? 'packet' : 'kg';
+const qbtn = (n, c) => inQ(n) ? `<button type="button" class="qadd on" data-q="${esc(n)}" data-qc="${esc(c)}" aria-label="${esc(n)} is in your quote list. Open the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>In your quote list</button>` : `<button type="button" class="qadd" data-q="${esc(n)}" data-qc="${esc(c)}" aria-label="Add ${esc(n)} to your quote list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Add to quote list</button>`;
+const Qf = document.createElement('div');
+Qf.innerHTML = `<button type="button" class="qfab" id="qfab" hidden><span class="qfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l2 3v13H5V7zM5 7h14M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><b id="qn">0</b></span><span>My quote list</span></button>
+<div class="qwrap" id="qwrap" hidden><div class="qshade" data-qclose></div>
+<aside class="qdraw" role="dialog" aria-modal="true" aria-labelledby="qtitle">
+<div class="qhd"><div><h3 id="qtitle">Your quote list</h3><p>Add how much you need and any brand you prefer.</p></div><button type="button" class="qx" data-qclose aria-label="Close the quote list">&times;</button></div>
+<div class="qbody"><ol class="qlist" id="qlist"></ol><p class="qempty" id="qempty">Your list is empty. Tap Add to quote list on any item in the catalog.</p>
+<form class="qmore" id="qmore"><input id="qmi" placeholder="Something not in the catalog? Type it here" aria-label="Add another item"><button class="btn line" type="submit">Add</button></form>
+<div class="qwho"><label>Business name<input id="qbiz" autocomplete="organization" placeholder="Hotel, restaurant or canteen"></label><label>Your name<input id="qnm" autocomplete="name"></label><label>Area<input id="qarea" placeholder="For example, Zoo Road"></label><label class="qfull">Notes<textarea id="qnote" rows="2" placeholder="Delivery day, packing or anything else"></textarea></label></div></div>
+<p class="qnote">This is only a request for prices. No order and no payment now. We'll send you today's rates on WhatsApp.</p><div class="qft"><button type="button" class="qclear" id="qclear">Clear list</button><a class="btn red" id="qsend" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Request quotation on WhatsApp</a></div>
+</aside></div>`;
+document.body.append(...Qf.children);
+const qfab = document.getElementById('qfab'), qwrap = document.getElementById('qwrap'), qlist = document.getElementById('qlist'), qsend = document.getElementById('qsend');
+const QF = ['qbiz','qnm','qarea','qnote']; let qwho = {}; try { qwho = JSON.parse(localStorage.getItem(QS + '-who') || '{}'); } catch (e) {}
+QF.forEach(id => { const el = document.getElementById(id); el.value = qwho[id] || ''; el.addEventListener('input', () => { qwho[id] = el.value; try { localStorage.setItem(QS + '-who', JSON.stringify(qwho)); } catch (e) {} qmsg(); }); });
+function qmsg(){
+  const l = ['Hi Annapurna, please send me a quotation (rates only, not an order yet) for these items:', ''];
+  QL.forEach((x,i) => { const q = x.q ? ` ${x.q} ${x.u}` : ''; l.push(`${i+1}. ${x.n}${q ? ':' + q : ''}${x.b ? ` (brand: ${x.b})` : ''}`); });
+  const v = id => document.getElementById(id).value.trim();
+  const extra = [['Business', v('qbiz')], ['Name', v('qnm')], ['Area', v('qarea')], ['Notes', v('qnote')]].filter(([,t]) => t);
+  if (extra.length) { l.push(''); extra.forEach(([k,t]) => l.push(`${k}: ${t}`)); }
+  qsend.href = wa(l.join('\n'));
+  qsend.classList.toggle('off', !QL.length); qsend.setAttribute('aria-disabled', !QL.length);
+}
+function qrender(){
+  qlist.innerHTML = QL.map((x,i) => `<li data-i="${i}"><div class="qn"><b>${esc(x.n)}</b>${x.c ? `<i>${esc(x.c)}</i>` : ''}</div><div class="qf"><label class="qq"><span class="sr">Quantity of ${esc(x.n)}</span><input type="number" inputmode="decimal" min="0" step="any" placeholder="Qty" value="${esc(x.q || '')}" data-f="q"></label><label class="qu"><span class="sr">Unit</span><select data-f="u">${QUNITS.map(u => `<option${u === x.u ? ' selected' : ''}>${u}</option>`).join('')}</select></label><label class="qb"><span class="sr">Brand for ${esc(x.n)}</span><input placeholder="Brand (optional)" value="${esc(x.b || '')}" data-f="b"></label><button type="button" class="qdel" aria-label="Remove ${esc(x.n)}">&times;</button></div></li>`).join('');
+  document.getElementById('qempty').hidden = QL.length > 0;
+  document.getElementById('qn').textContent = QL.length;
+  qfab.hidden = !QL.length;
+  document.getElementById('qclear').hidden = !QL.length;
+  document.querySelectorAll('.qadd').forEach(b => { b.outerHTML = qbtn(b.dataset.q, b.dataset.qc); });
+  qmsg(); qsave();
+}
+let qlast = null;
+function qopen(focusName){ qlast = document.activeElement; qwrap.hidden = false; document.documentElement.classList.add('qlock'); const i = QL.findIndex(x => x.n === focusName); const t = i >= 0 ? qlist.querySelector(`li[data-i="${i}"] input[data-f="q"]`) : qwrap.querySelector('.qx'); t && t.focus(); }
+function qclose(){ qwrap.hidden = true; document.documentElement.classList.remove('qlock'); qlast && qlast.focus && qlast.focus(); }
+function qadd(n, c, open){ if (!inQ(n)) { QL.push({n, c, q:'', u:qunit(n + ' ' + c), b:''}); qrender(); qfab.classList.remove('bounce'); void qfab.offsetWidth; qfab.classList.add('bounce'); const lv = document.getElementById('blive'); if (lv) lv.textContent = `${n} added to your quote list. ${QL.length} items.`; } if (open) qopen(n); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('.qadd'); if (a) { const n = a.dataset.q; inQ(n) ? qopen(n) : qadd(n, a.dataset.qc); return; }
+  if (e.target.closest('[data-qclose]')) return qclose();
+  const d = e.target.closest('.qdel'); if (d) { const li = d.closest('li'); QL.splice(+li.dataset.i, 1); qrender(); const f = qlist.querySelector('input'); (f || qwrap.querySelector('#qmi')).focus(); return; }
+});
+qfab.addEventListener('click', () => qopen());
+qlist.addEventListener('input', e => { const f = e.target.dataset.f, li = e.target.closest('li'); if (!f || !li) return; QL[+li.dataset.i][f] = e.target.value.trim(); qmsg(); qsave(); });
+qlist.addEventListener('change', e => { if (e.target.dataset.f === 'u') { QL[+e.target.closest('li').dataset.i].u = e.target.value; qmsg(); qsave(); } });
+document.getElementById('qmore').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('qmi'), v = i.value.trim(); if (!v) return; i.value = ''; qadd(v, '', false); const q = qlist.querySelector('li:last-child input[data-f="q"]'); q && q.focus(); });
+document.getElementById('qclear').addEventListener('click', () => { QL = []; qrender(); qwrap.querySelector('#qmi').focus(); });
+qsend.addEventListener('click', e => { if (!QL.length) e.preventDefault(); });
+document.addEventListener('keydown', e => { if (qwrap.hidden) return; if (e.key === 'Escape') return qclose(); if (e.key === 'Tab') { const fs = [...qwrap.querySelectorAll('button:not([hidden]),a[href],input,select,textarea')].filter(x => x.offsetParent !== null); if (!fs.length) return; const a = fs[0], z = fs[fs.length-1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
 const CAT = window.CATALOG.map(c => [c.name, c.icon, '', '', c.items, c.drawing, c.photo]);
 const total = CAT.reduce((n,c) => n + c[4].length, 0);
 { const ni = document.getElementById('nitems'); if (ni) ni.dataset.n = Math.floor(total/10)*10; }
@@ -93,7 +149,7 @@ const split = n => { const m = n.match(/^(.*?)\s*\((.*)\)$/); return m ? [m[1], 
 const chips = document.getElementById('chips'), cats = document.getElementById('cats'), q = document.getElementById('q');
 let active = 'all';
 chips.innerHTML = '<button class="chip" type="button" data-c="all" aria-pressed="true">All</button>' + CAT.map(([c]) => `<button class="chip" type="button" data-c="${slug(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
-const card = (c,k,bg,fg,i) => { const [a,b] = split(i); return `<div class="pc"><div class="im"><span class="tag">Wholesale rate</span><svg><use href="#i-${k}"/></svg></div><div class="bd"><b>${esc(a)}</b><i>${b?esc(b):esc(c)}</i><a href="${wa('Hi Annapurna, please share today\'s rate for '+a+'.')}"><svg width="16" height="16"><use href="#wa"/></svg>Get rate on WhatsApp</a></div></div>`; };
+const card = (c,k,bg,fg,i) => { const [a,b] = split(i); return `<div class="pc"><div class="im"><span class="tag">Wholesale rate</span><svg><use href="#i-${k}"/></svg></div><div class="bd"><b>${esc(a)}</b><i>${b?esc(b):esc(c)}</i>${qbtn(a, c)}</div></div>`; };
 function draw(){
   const t = q.value.trim().toLowerCase();
   if (active==='all' && !t) {
@@ -101,7 +157,7 @@ function draw(){
     return;
   }
   const one = !t && CAT.find(([c]) => slug(c)===active);
-  const head = one ? `<div class="crumb"><button type="button" class="back" data-go="all">&larr; All categories</button><h3>${esc(one[0])} <span>${one[4].length} types. Tap Get rate for today's price</span></h3></div>` : '';
+  const head = one ? `<div class="crumb"><button type="button" class="back" data-go="all">&larr; All categories</button><h3>${esc(one[0])} <span>${one[4].length} types. Tap Add to quote list, then ask for prices on WhatsApp</span></h3></div>` : '';
   const body = CAT.filter(([c]) => t || slug(c)===active).map(([c,k,bg,fg,items]) => {
     const hit = items.filter(i => !t || i.toLowerCase().includes(t) || c.toLowerCase().includes(t));
     if (!hit.length) return '';
@@ -113,6 +169,7 @@ const pick = c => { active = c; chips.querySelectorAll('.chip').forEach(x => x.s
 chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.c); });
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; const fromTile = g.classList.contains('tile'), back = g.classList.contains('back'); q.value=''; pick(g.dataset.go); document.getElementById('catalog').scrollIntoView(); if (fromTile) { const b = cats.querySelector('.back'); b && b.focus({preventScroll:true}); } else if (back) { const tl = cats.querySelector(`.tile[data-go="${g.dataset.go==='all'?'':g.dataset.go}"]`) || cats.querySelector('.tile'); tl && tl.focus({preventScroll:true}); } });
 q.addEventListener('input', draw);
+qrender();
 document.getElementById('hf').addEventListener('submit', e => { e.preventDefault(); q.value = document.getElementById('hq').value; pick('all'); document.getElementById('catalog').scrollIntoView(); });
 draw();
 
