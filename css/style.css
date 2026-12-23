@@ -632,20 +632,26 @@ button.ownbtn{border:0;cursor:pointer}
 @media(min-width:720px){.luf{grid-template-columns:1fr 1fr}.luf .lufile,.luf label:has(textarea),.luerr,.luacts,.luf>.lusub{grid-column:1/-1}}
 @media(max-width:560px){.luacts .ownbtn{width:100%;justify-content:center}}
 
-/* delivery van strip (Dec 23) */
+/* delivery van strip (Dec 23): van drives to a tiny hotel, delivers, loops */
 .dlv{display:inline-grid;gap:4px;width:min(340px,100%);font:600 13px/1.3 Inter,sans-serif;color:var(--maind)}
 .dlv strong{display:flex;align-items:center;gap:8px;font-weight:700}
-.dlv strong b{width:8px;height:8px;border-radius:50%;flex:none;background:var(--leaf);box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:gpulse 1.6s ease-out infinite}
+.dlv strong b{width:8px;height:8px;border-radius:50%;flex:none;background:var(--leaf);animation:gpulse 1.6s ease-out infinite}
 @keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}80%,100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
-.road{position:relative;display:block;height:26px;overflow:hidden;background:linear-gradient(var(--ln),var(--ln)) left bottom/100% 2px no-repeat}
-.road::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(var(--accrgb),.35) 10px 18px)}
-.van{position:absolute;bottom:0;left:-64px;width:59px;height:24px;animation:drive 5.5s cubic-bezier(.45,.05,.55,.95) infinite}
+.road{position:relative;display:block;height:34px;overflow:hidden;background:linear-gradient(var(--ln),var(--ln)) left bottom/100% 2px no-repeat}
+.road::after{content:"";position:absolute;left:0;right:36px;bottom:-1px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(var(--accrgb),.35) 10px 18px)}
+.hotel{position:absolute;right:0;bottom:0;width:34px;height:32px}
+.tick{position:absolute;right:26px;bottom:18px;width:14px;height:14px;opacity:0;transform:scale(.3);animation:tick 6s ease-in-out infinite}
+.tick svg{display:block;width:100%;height:100%}
+.van{position:absolute;bottom:0;left:-64px;width:59px;height:24px;animation:drive 6s ease-in-out infinite}
+.van .vb{animation:bump .5s ease-in-out infinite alternate}
+.van .trail{animation:trail 6s linear infinite}
 .van .dust circle{fill:rgba(var(--accrgb),.28);animation:puff .6s ease-out infinite}
 .van .dust circle:nth-child(2){animation-delay:.2s}.van .dust circle:nth-child(3){animation-delay:.4s}
-.van .spd{opacity:.55;animation:spd .4s linear infinite alternate}
+.van .spd{animation:spd .4s linear infinite alternate}
+@keyframes drive{0%{left:-64px;opacity:1}52%{left:calc(100% - 92px);opacity:1}80%{left:calc(100% - 92px);opacity:1}90%{left:calc(100% - 92px);opacity:0}91%,100%{left:-64px;opacity:0}}
+@keyframes trail{0%,46%{opacity:1}52%,100%{opacity:0}}
+@keyframes tick{0%,54%{opacity:0;transform:scale(.3) translateY(4px)}60%{opacity:1;transform:scale(1.15) translateY(-2px)}66%,80%{opacity:1;transform:scale(1) translateY(-2px)}88%,100%{opacity:0;transform:scale(.6) translateY(-6px)}}
 @keyframes puff{from{opacity:.9;transform:translateX(0)}to{opacity:0;transform:translateX(-4px)}}
 @keyframes spd{from{opacity:.25}to{opacity:.7}}
-.van .vb{animation:bump .5s ease-in-out infinite alternate}
-@keyframes drive{0%{left:-64px}100%{left:100%}}
 @keyframes bump{from{transform:translateY(0)}to{transform:translateY(-.8px)}}
-@media(prefers-reduced-motion:reduce){.van{animation:none;left:38%}.van .vb,.van .dust circle,.van .spd,.dlv strong b{animation:none}}
+@media(prefers-reduced-motion:reduce){.van{animation:none;left:calc(100% - 92px)}.van .vb,.van .trail,.van .dust circle,.van .spd,.dlv strong b{animation:none}.van .trail{opacity:0}.tick{animation:none;opacity:1;transform:none}}
