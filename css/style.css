@@ -655,3 +655,4 @@ button.ownbtn{border:0;cursor:pointer}
 @keyframes spd{from{opacity:.25}to{opacity:.7}}
 @keyframes bump{from{transform:translateY(0)}to{transform:translateY(-.8px)}}
 @media(prefers-reduced-motion:reduce){.van{animation:none;left:calc(100% - 92px)}.van .vb,.van .trail,.van .dust circle,.van .spd,.dlv strong b{animation:none}.van .trail{opacity:0}.tick{animation:none;opacity:1;transform:none}}
+[hidden]{display:none!important}
