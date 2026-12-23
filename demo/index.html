@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Annapurna account demo (sample data)</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--acc:light-dark(#7A1F2B,#E07A88);--main:light-dark(#4A111A,#2A0B10);
+--bg:light-dark(#FFFFFF,#17120F);--bg2:light-dark(#F4F2F0,#221A16);--card:light-dark(#FFFFFF,#211915);
+--ink:light-dark(#1F1A17,#F3EAE0);--mu:light-dark(#6A5E55,#B9AA9C);--ln:light-dark(#E6E1DC,#3A2E27);
+--ok:light-dark(#1E7A45,#6FD39A);--okb:light-dark(#E3F3E9,#173326);
+--warn:light-dark(#9A5B00,#F2B65A);--warnb:light-dark(#FFF1D9,#3A2A12);
+--bad:light-dark(#B42318,#FF8A80);--badb:light-dark(#FDE7E4,#3D1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.big{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sample{background:var(--main);color:#F5E2CC;font-size:13px;text-align:center;padding:7px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#7A1F2B;flex:none}
+.logo small{display:block;font:500 12px/1.2 Inter,sans-serif;opacity:.75;letter-spacing:0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:#7A1F2B;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.btn:hover{background:#922838}
+.btn.ghost{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--ln)}
+.lnk{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:10px 4px;min-height:44px}
+[hidden]{display:none!important}
+
+/* login */
+#login{min-height:calc(100dvh - 34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lside{background:var(--main);color:#fff;padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative;overflow:hidden}
+.lside::after{content:"";position:absolute;right:-20%;bottom:-30%;width:80%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(224,122,136,.35),transparent);pointer-events:none}
+.lside h1{font-size:clamp(30px,4.5vw,48px);line-height:1.08}
+.lside ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:16px;color:#F5E2CC}
+.lside li{display:flex;gap:10px;align-items:flex-start}
+.lside li b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px;color:#fff}
+.lform{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px) 20px}
+.lcard{width:100%;max-width:400px;display:grid;gap:18px}
+.lcard h2{font-size:28px}
+.lcard .hint{color:var(--mu);font-size:15px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.fld{display:flex;align-items:center;border:2px solid var(--ln);border-radius:12px;background:var(--card);min-height:52px;padding:0 14px;gap:8px}
+.fld:focus-within{border-color:var(--acc)}
+.fld span{color:var(--mu);font-weight:500}
+.fld input{border:0;outline:0;background:transparent;font-size:18px;width:100%;padding:12px 0;letter-spacing:.04em}
+.otpnote{font-size:14px;color:var(--mu);font-weight:400}
+.err{color:var(--bad);font-size:14px;font-weight:500}
+.help{font-size:14px;color:var(--mu);border-top:1px solid var(--ln);padding-top:16px}
+@media(max-width:760px){#login{grid-template-columns:minmax(0,1fr)}.lside{padding:28px 20px 32px;gap:16px}.lside h1{font-size:28px}.lside ul{font-size:15px}}
+
+/* dashboard */
+#dash header{position:sticky;top:0;z-index:10;background:var(--main);color:#fff;padding:12px max(4vw,16px)}
+.hrow{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hrow .lnk{color:#F5E2CC}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;gap:20px}
+.hello h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15}
+.hello p{color:var(--mu);font-size:15px;margin-top:4px}
+.alerts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.alert{border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.alert>div{display:grid;gap:2px}
+.alert .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 "Plus Jakarta Sans",sans-serif;flex:none}
+.alert .k{font-weight:700;font-size:15px}
+.alert .t{font:800 clamp(26px,3.6vw,32px)/1.15 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}
+.alert .s{font-size:14px;margin-top:2px}
+.alert.bad{background:var(--bad);color:var(--bg)}
+.alert.warn{background:var(--warnb);color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn)}
+.alert.ok{background:var(--okb);color:var(--ok)}
+.alert .s{color:var(--ink);opacity:.85}
+.alert.bad .s{color:inherit;opacity:.95}
+.alert.bad .ic{background:var(--bg);color:var(--bad)}
+.alert.warn .ic{background:var(--warn);color:var(--warnb)}
+.alert.ok .ic{background:var(--ok);color:var(--okb)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.card h3{font-size:18px;margin-bottom:2px}
+.card .sub{color:var(--mu);font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px}
+.nums div{display:grid;gap:2px}
+.nums .l{font-size:13px;color:var(--mu)}
+.nums .big{font-size:clamp(19px,2.6vw,26px);font-weight:800}
+.nums .left .big{color:var(--ok)}
+.bar{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .u{background:#7A1F2B}.bar .o{background:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin-top:10px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.due{display:grid;gap:10px;margin-top:14px}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--ln)}
+.drow:first-child{border-top:0;padding-top:4px}
+.drow .a{font-weight:700;font-size:17px;white-space:nowrap}
+.drow .d{font-size:14px;color:var(--mu)}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.warn{background:var(--warnb);color:var(--warn)}.chip.bad{background:var(--badb);color:var(--bad)}.chip.mu{background:var(--bg2);color:var(--mu)}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--ln);overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;min-height:46px;font-weight:600;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.filters button{border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mu)}
+.filters button[aria-pressed=true]{background:#7A1F2B;border-color:#7A1F2B;color:#fff}
+.bills{display:grid;gap:10px}
+.bill{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;cursor:pointer}
+.bill:hover{border-color:var(--acc)}
+.cal{text-align:center;border-radius:10px;background:var(--bg2);padding:6px 0;line-height:1.1}
+.cal b{display:block;font:800 22px/1.1 "Plus Jakarta Sans",sans-serif}
+.cal small{font-size:12px;color:var(--mu)}
+.bill .m{display:grid;gap:4px}
+.bill .no{font-weight:700}
+.bill .meta{font-size:14px;color:var(--mu)}
+.bill .chips{display:flex;gap:6px;flex-wrap:wrap}
+.bill .amt{font:800 18px/1.2 "Plus Jakarta Sans",sans-serif;text-align:right;white-space:nowrap}
+.bill .amt small{display:block;font:500 12px Inter,sans-serif;color:var(--acc)}
+@media(max-width:520px){.bill{grid-template-columns:52px minmax(0,1fr);gap:10px 12px}.bill .amt{grid-column:2;text-align:left}.cal b{font-size:19px}}
+.pays{display:grid;gap:0}
+.pay{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--ln)}
+.pay .a{font-weight:700;color:var(--ok);white-space:nowrap}
+.pay .d{font-size:14px;color:var(--mu)}
+.howto{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}
+.howto div{background:var(--bg2);border-radius:12px;padding:14px}
+.howto b{display:block;margin-bottom:4px}
+.howto p{font-size:14px;color:var(--mu)}
+.foot{font-size:13px;color:var(--mu);text-align:center}
+
+/* bill sheet */
+.shade{position:fixed;inset:0;background:rgba(20,8,10,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:88dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px 28px}
+@media(min-width:700px){.shade{align-items:center}.sheet{border-radius:20px}}
+.shd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.shd h3{font-size:22px}
+.x{border:0;background:var(--bg2);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--bg2);border-radius:12px;padding:10px 12px}
+.facts span{display:block;font-size:12.5px;color:var(--mu)}
+.facts b{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mu);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--ln)}
+td{padding:10px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+tfoot td{font-weight:800;border-bottom:0;font-size:16px}
+@media(max-width:480px){table{font-size:14px}td,th{padding:8px 4px}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
+
+/* role switch and owner side */
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:44px;font-weight:600;color:var(--mu);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.srow{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.btn.sm{width:auto;min-height:48px;padding:0 20px}
+.snums{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.snums>div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.snums .l{font-size:13px;color:var(--mu)}.snums .s{font-size:13px;color:var(--mu)}
+.snums .big{font-size:clamp(20px,2.6vw,26px);font-weight:800}
+.snums .bad .big{color:var(--bad)}
+.blist{display:grid;gap:10px;margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px 18px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;cursor:pointer}
+.brow:hover{border-color:var(--acc)}
+.brow .n{font-weight:700;display:block}.brow .p{font-size:14px;color:var(--mu)}
+.mini{display:grid;gap:5px;font-size:13px;color:var(--mu)}.mini .bar{height:8px}
+.brow .go{font-size:14px;font-weight:600;color:var(--acc);white-space:nowrap}
+@media(max-width:640px){.brow{grid-template-columns:minmax(0,1fr)}}
+.fgrid{display:grid;gap:14px;margin-top:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:440px){.two{grid-template-columns:minmax(0,1fr)}}
+.pinbox{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border-radius:12px;padding:12px 14px;flex-wrap:wrap}
+.pinbox b{font:800 28px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.3em}
+.okmsg{color:var(--ok);font-weight:600;font-size:14px}
+.sec{border-top:1px solid var(--ln);padding-top:16px;margin-top:18px;display:grid;gap:10px}
+.sec h4{margin:0;font-size:16px}
+.hbars{display:grid;gap:12px;margin-top:16px}
+.hb{display:grid;gap:5px}
+.hb .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.hb .t b{white-space:nowrap}
+.hb .bar{height:12px}
+.vbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:220px;margin-top:16px}
+.vb{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;text-align:center}
+.vb .col{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--ln)}
+.vb .col i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:#7A1F2B;min-height:3px}
+.vb.bad .col i{background:var(--bad)}
+.vb .v{font-weight:700;font-size:14px;white-space:nowrap}
+.vb.bad .v{color:var(--bad)}
+.vb .l{font-size:12.5px;line-height:1.25;color:var(--mu)}
+.sec .sub{color:var(--mu);font-size:14px}
+.sample{font-size:14px;font-weight:600;padding:9px 14px;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="sample" role="note">Demo only, with made-up sample data. Nothing you type is saved or sent anywhere. Please don't enter a real PIN.</div>
+
+<section id="login">
+  <div class="lside">
+    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Kitchen supplies · Guwahati</small></span></div>
+    <h1 id="lh1">Your Annapurna account, in one place</h1>
+    <ul id="lul">
+      <li><b>1</b><span>Every bill by date, with what was in it</span></li>
+      <li><b>2</b><span>When each order was delivered</span></li>
+      <li><b>3</b><span>How much credit you have left</span></li>
+      <li><b>4</b><span>When your next payment is due</span></li>
+    </ul>
+  </div>
+  <div class="lform">
+    <form class="lcard" id="lf" novalidate autocomplete="off">
+      <div class="seg" role="group" aria-label="Who is logging in"><button type="button" data-r="buyer" aria-pressed="true">I'm a buyer</button><button type="button" data-r="seller" aria-pressed="false">Annapurna owner</button></div>
+      <div><h2 id="lh">Buyer login</h2><p class="hint" id="lhint">Use the mobile number you gave Annapurna.</p></div>
+      <label for="ph">Mobile number
+        <div class="fld"><span>+91</span><input id="ph" name="demo-ph" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="98765 43210"></div>
+      </label>
+      <label for="pin">4-digit PIN
+        <div class="fld"><input id="pin" name="demo-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••"></div>
+        <span class="otpnote" id="pinnote">Annapurna gives you this PIN when your account is set up. In this mock-up, any 4 digits will work.</span>
+      </label>
+      <p class="err" id="lerr" hidden></p>
+      <button class="btn" id="lgo" type="submit">Log in</button>
+      <button class="btn ghost" id="demo" type="button">Skip and see sample account</button>
+      <p class="help" id="lhelp">Forgot your PIN, not registered yet, or changed your number? Call Annapurna on +91 98641 36148 and we'll sort it out.</p>
+      <p class="otpnote">Later, buyers could log in with an SMS code (OTP) instead of a PIN.</p>
+    </form>
+  </div>
+</section>
+
+<section id="dash" hidden>
+  <header><div class="hrow">
+    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Buyer account</small></span></div>
+    <button class="lnk" id="out" type="button">Log out</button>
+  </div></header>
+  <main>
+    <div class="hello">
+      <h2 id="hi"></h2>
+      <p id="upd"></p>
+    </div>
+    <div class="alerts" id="alerts"></div>
+    <div class="top">
+      <div class="card">
+        <h3>Your credit</h3>
+        <p class="sub">You can buy on credit up to your limit. Paying a bill frees up that much credit again.</p>
+        <div class="nums" id="nums"></div>
+        <div class="bar" id="bar"></div>
+        <div class="legend"><span><b style="background:#7A1F2B"></b>Used, not yet due</span><span><b style="background:var(--bad)"></b>Used, overdue</span><span><b style="background:var(--bg2);outline:1px solid var(--ln)"></b>Left to use</span></div>
+      </div>
+      <div class="card">
+        <h3>Payments due</h3>
+        <p class="sub">Each bill is due <span class="cdays">15</span> days after its bill date.</p>
+        <div class="due" id="due"></div>
+      </div>
+    </div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-bills" aria-selected="true" type="button">Bills</button>
+        <button role="tab" id="t-pays" aria-selected="false" type="button">Payments made</button>
+        <button role="tab" id="t-help" aria-selected="false" type="button">How this works</button>
+      </div>
+      <div id="p-bills">
+        <div class="filters" id="filters"></div>
+        <div class="bills" id="bills"></div>
+      </div>
+      <div id="p-pays" hidden><div class="pays" id="pays"></div></div>
+      <div id="p-help" hidden>
+        <div class="howto">
+          <div><b>Bills</b><p>Every bill from Annapurna shows here on the day it is made, newest first. Tap a bill to see each item, the quantity and the rate.</p></div>
+          <div><b>Delivery</b><p>"Delivered" shows the date the goods reached you. "On the way" means the bill is made and the goods are still coming.</p></div>
+          <div><b>Credit left</b><p>Your limit minus all bills not yet paid. When it gets low, pay a bill to keep ordering.</p></div>
+          <div><b>Due dates</b><p>Each bill is due <span class="cdays">15</span> days after its bill date. Red means the date has passed.</p></div>
+          <div><b>Questions</b><p>If a bill looks wrong, call Annapurna on +91 98641 36148 with the bill number.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Sample buyer and figures, made up for this mock-up. The real account would update every day from Annapurna's billing.</p>
+  </main>
+</section>
+
+<section id="seller" hidden>
+  <header><div class="hrow">
+    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
+    <button class="lnk" id="sout" type="button">Log out</button>
+  </div></header>
+  <main>
+    <div class="srow">
+      <div class="hello"><h2>Who owes what</h2><p id="supd"></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" id="upb" type="button">Upload a bill PDF</button><button class="btn sm" id="newb" type="button">+ Create buyer account</button></div>
+    </div>
+    <div class="snums" id="snums"></div>
+    <div class="top">
+      <div class="card"><h3>Owed by each buyer</h3><p class="sub">Biggest first. The red part is overdue.</p><div class="hbars" id="sowe"></div><div class="legend"><span><b style="background:var(--bad)"></b>Overdue</span><span><b style="background:#7A1F2B"></b>Not yet due</span></div></div>
+      <div class="card"><h3>When money is due</h3><p class="sub">Unpaid bills from all buyers, by due date.</p><div class="vbars" id="swhen"></div></div>
+    </div>
+    <div class="card">
+      <h3>Your buyers</h3>
+      <p class="sub">Tap a buyer to change their credit limit or credit days, reset their PIN, or turn their login off.</p>
+      <div class="blist" id="blist"></div>
+    </div>
+    <div class="top">
+      <div class="card"><h3>Payments coming up</h3><p class="sub">Unpaid bills from all buyers, earliest due date first.</p><div class="due" id="sdue"></div></div>
+      <div class="card"><h3>Payments received</h3><p class="sub">Latest first, as entered in Tally.</p><div class="pays" id="spays"></div></div>
+    </div>
+    <p class="foot">Bills and payments come in from Tally every morning, or you can upload a bill PDF. Sample buyers and figures, made up for this mock-up.</p>
+  </main>
+</section>
+
+<div class="shade" id="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shh" id="sheet"></div></div>
+<script>
+{
+// ---------- sample data (made up) ----------
+const TODAY = new Date(2026, 11, 23);
+const BUYER = {name: "Hotel Sample Residency", contact: "Sample buyer", limit: 150000, days: 15};
+const P = { // product: [name, unit, rate]
+  joha:["Joha rice","25 kg bag",2150], sona:["Sona masoori rice","25 kg bag",1450], bas:["Basmati rice","25 kg bag",2900],
+  toor:["Toor dal","kg",145], masoor:["Masoor dal","kg",98], moong:["Moong dal","kg",120],
+  must:["Mustard oil","15 L tin",2380], ref:["Refined soyabean oil","15 L tin",2100], ghee:["Ghee","1 L pack",620],
+  atta:["Atta","50 kg bag",1850], sugar:["Sugar","kg",44], tea:["Assam CTC tea","kg",380],
+  hal:["Turmeric powder","kg",210], mirch:["Red chilli powder","kg",260], jeera:["Jeera","kg",340],
+  salt:["Salt","kg",22], dish:["Dishwash liquid","5 L can",420], nap:["Paper napkins","pack of 100",90]
+};
+const BILLS = [ // [no, billDate, delivered (date | null), paid (date | null), items [[code, qty]]]
+  ["AN-1247","2026-12-22",null,null,[["joha",2],["toor",25],["must",2],["sugar",50],["tea",5],["nap",10]]],
+  ["AN-1239","2026-12-19","2026-12-20",null,[["sona",4],["atta",2],["ref",3],["masoor",30],["hal",3],["mirch",3],["jeera",2],["salt",25]]],
+  ["AN-1228","2026-12-15","2026-12-15",null,[["bas",2],["ghee",6],["moong",20],["dish",2],["sugar",25]]],
+  ["AN-1211","2026-12-10","2026-12-11",null,[["joha",3],["sona",3],["must",3],["toor",30],["tea",4],["atta",1],["jeera",2],["nap",12],["salt",20]]],
+  ["AN-1196","2026-12-05","2026-12-05",null,[["sona",5],["ref",3],["masoor",25],["sugar",40],["ghee",5],["mirch",2],["dish",2]]],
+  ["AN-1172","2026-11-28","2026-11-28","2026-12-12",[["joha",3],["must",3],["toor",30],["atta",2],["tea",5],["hal",2],["sugar",30],["salt",25],["nap",10],["jeera",1]]],
+  ["AN-1150","2026-11-20","2026-11-21","2026-12-04",[["sona",4],["ref",3],["moong",25],["ghee",4],["mirch",2],["dish",3]]],
+  ["AN-1131","2026-11-12","2026-11-12","2026-11-26",[["bas",3],["must",2],["toor",20],["sugar",40],["tea",3]]]
+];
+const PAYS = [ // [date, mode, ref text, bill no]
+  ["2026-12-12","UPI","Paid against AN-1172","AN-1172"],
+  ["2026-12-04","NEFT bank transfer","Paid against AN-1150","AN-1150"],
+  ["2026-11-26","Cheque","Paid against AN-1131","AN-1131"]
+];
+
+// ---------- helpers ----------
+const d = s => { const [y,m,dd] = s.split("-").map(Number); return new Date(y, m-1, dd); };
+const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const rs = n => "₹" + n.toLocaleString("en-IN");
+const fd = (dt, o = {day:"numeric", month:"short", year:"numeric"}) => dt.toLocaleDateString("en-IN", o);
+const fdw = dt => dt.toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"});
+const $ = id => document.getElementById(id);
+
+let bills, unpaid, used, overdue, overAmt, left;
+function calc() {
+bills = BILLS.map(([no, bd, del, paid, items]) => {
+  const lines = items.map(([c, q]) => { const [name, unit, rate] = P[c]; return {name, unit, rate, q, amt: rate * q}; });
+  const date = d(bd), due = addDays(date, BUYER.days);
+  const b = {no, date, due, del: del ? d(del) : null, paid: paid ? d(paid) : null, lines, total: lines.reduce((s, l) => s + l.amt, 0)};
+  b.left = b.paid ? null : dayDiff(due, TODAY);
+  b.state = b.paid ? "paid" : b.left < 0 ? "overdue" : b.left <= 3 ? "soon" : "open";
+  return b;
+});
+unpaid = bills.filter(b => !b.paid).sort((a, b) => a.due - b.due);
+used = unpaid.reduce((s, b) => s + b.total, 0);
+overdue = unpaid.filter(b => b.state === "overdue");
+overAmt = overdue.reduce((s, b) => s + b.total, 0);
+left = BUYER.limit - used;
+}
+calc();
+
+const payChip = b => b.state === "paid" ? `<span class="chip ok">Paid ${fd(b.paid,{day:"numeric",month:"short"})}</span>`
+  : b.state === "overdue" ? `<span class="chip bad">Overdue by ${-b.left} day${b.left === -1 ? "" : "s"}</span>`
+  : b.state === "soon" ? `<span class="chip warn">Due ${b.left === 0 ? "today" : "in " + b.left + " day" + (b.left === 1 ? "" : "s")}</span>`
+  : `<span class="chip mu">Due ${fd(b.due,{day:"numeric",month:"short"})}</span>`;
+const delChip = b => b.del ? `<span class="chip ok">Delivered ${fd(b.del,{day:"numeric",month:"short"})}</span>` : `<span class="chip warn">On the way</span>`;
+
+// ---------- render ----------
+function renderDash() {
+  document.querySelectorAll(".cdays").forEach(x => x.textContent = BUYER.days);
+  $("hi").textContent = "Namaste, " + BUYER.name;
+  $("upd").textContent = "Showing your account as of " + fdw(TODAY) + ". Updated every morning from Annapurna's billing.";
+  const a = [];
+  if (overdue.length) { const ago = -overdue[0].left; a.push(`<div class="alert bad" role="alert"><span class="ic" aria-hidden="true">!</span><div><span class="k">Overdue · please pay now</span><span class="t">${rs(overAmt)}</span><span class="s">${overdue.length === 1 ? "Bill " + overdue[0].no + " was due" : overdue.length + " bills are late, the first was due"} on ${fdw(overdue[0].due)}, ${ago} day${ago === 1 ? "" : "s"} ago. Pay soon so your orders aren't held.</span></div></div>`); }
+  const next = unpaid.find(b => b.state !== "overdue");
+  if (next) a.push(`<div class="alert ${next.state === "soon" ? "warn" : "ok"}"><span class="ic" aria-hidden="true">${next.state === "soon" ? "!" : "✓"}</span><div><span class="k">Next payment · due ${fdw(next.due)}</span><span class="t">${rs(next.total)}</span><span class="s">For bill ${next.no}, ${next.left === 0 ? "due today" : next.left + " day" + (next.left === 1 ? "" : "s") + " from now"}.</span></div></div>`);
+  if (!a.length) a.push(`<div class="alert ok"><span class="ic" aria-hidden="true">✓</span><div><span class="k">All clear</span><span class="t">You're all paid up</span><span class="s">Nothing is due right now.</span></div></div>`);
+  $("alerts").innerHTML = a.join("");
+
+  $("nums").innerHTML = [["Credit limit", rs(BUYER.limit), ""], ["Used", rs(used), ""], ["Left to use", rs(left), "left"]]
+    .map(([l, v, c]) => `<div class="${c}"><span class="l">${l}</span><span class="big">${v}</span></div>`).join("");
+  const pct = n => (n / BUYER.limit * 100).toFixed(2) + "%";
+  $("bar").innerHTML = `<i class="o" style="width:${pct(overAmt)}"></i><i class="u" style="width:${pct(used - overAmt)}"></i>`;
+  $("bar").setAttribute("aria-label", `${rs(used)} of ${rs(BUYER.limit)} used`);
+
+  $("due").innerHTML = unpaid.map(b => `<div class="drow"><div><div class="a">${rs(b.total)}</div><div class="d">Bill ${b.no} · due ${fdw(b.due)}</div></div>${payChip(b)}</div>`).join("")
+    + `<div class="drow"><div><div class="a">${rs(used)}</div><div class="d">Total still to pay</div></div></div>`;
+
+  renderFilters(); renderBills(); renderPays();
+}
+const FILTERS = [["all","All bills"],["unpaid","Not paid"],["paid","Paid"],["way","On the way"]];
+function renderFilters() {
+  $("filters").innerHTML = FILTERS.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join("");
+}
+function renderBills() {
+  const f = S.filter;
+  const list = bills.filter(b => f === "all" || (f === "unpaid" && !b.paid) || (f === "paid" && b.paid) || (f === "way" && !b.del));
+  $("bills").innerHTML = list.length ? list.map((b, i) => `<button class="bill" type="button" data-b="${b.no}">
+    <div class="cal"><b>${b.date.getDate()}</b><small>${fd(b.date,{month:"short"})}</small></div>
+    <div class="m"><span class="no">Bill ${b.no}</span><span class="meta">${b.lines.length} items · billed ${fdw(b.date)}</span><span class="chips">${delChip(b)}${payChip(b)}</span></div>
+    <div class="amt">${rs(b.total)}<small>See items</small></div></button>`).join("")
+    : `<p class="sub" style="padding:16px 4px">No bills here.</p>`;
+}
+function renderPays() {
+  $("pays").innerHTML = PAYS.map(([dt, mode, note, no]) => {
+    const b = bills.find(x => x.no === no);
+    return `<div class="pay"><div><div><b>${fd(d(dt))}</b> · ${mode}</div><div class="d">${note}</div></div><div class="a">${rs(b.total)}</div></div>`;
+  }).join("") + `<p class="foot" style="margin-top:14px">Payments show here once Annapurna has received them.</p>`;
+}
+function openBill(no) {
+  const b = bills.find(x => x.no === no); if (!b) return;
+  S.bill = no; save();
+  $("sheet").innerHTML = `<div class="shd"><div><h3 id="shh">Bill ${b.no}</h3><p class="sub">${b.lines.length} items · ${rs(b.total)}</p></div><button class="x" type="button" id="close" aria-label="Close">×</button></div>
+    <div class="facts">
+      <div><span>Bill date</span><b>${fdw(b.date)}</b></div>
+      <div><span>Delivered</span><b>${b.del ? fdw(b.del) : "On the way"}</b></div>
+      <div><span>Payment due</span><b>${fdw(b.due)}</b></div>
+      <div><span>Status</span><b>${b.paid ? "Paid " + fd(b.paid,{day:"numeric",month:"short"}) : b.state === "overdue" ? "Overdue by " + (-b.left) + " days" : "Not paid yet"}</b></div>
+    </div>
+    <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+    <tbody>${b.lines.map(l => `<tr><td>${l.name}<br><small class="sub">${l.unit}</small></td><td class="r">${l.q}</td><td class="r">${rs(l.rate)}</td><td class="r">${rs(l.amt)}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="r">${rs(b.total)}</td></tr></tfoot></table>`;
+  $("shade").hidden = false; $("close").focus();
+}
+function closeBill() { $("shade").hidden = true; S.bill = null; save(); }
+
+// ---------- screens and state ----------
+const S = {screen: "login", role: "buyer", tab: "bills", filter: "all", bill: null};
+const save = () => {};
+function show(screen) {
+  S.screen = screen; save();
+  $("login").hidden = screen !== "login"; $("dash").hidden = screen !== "dash"; $("seller").hidden = screen !== "seller";
+  if (screen === "dash") { renderDash(); setTab(S.tab); }
+  if (screen === "seller") renderSeller();
+  window.scrollTo(0, 0);
+}
+function setTab(t) {
+  S.tab = t; save();
+  for (const k of ["bills","pays","help"]) { $("t-" + k).setAttribute("aria-selected", k === t); $("p-" + k).hidden = k !== t; }
+}
+
+$("lf").addEventListener("submit", e => {
+  e.preventDefault();
+  const ph = $("ph").value.replace(/\D/g, ""), err = $("lerr");
+  if (ph.length !== 10) { err.textContent = "Please enter your 10-digit mobile number."; err.hidden = false; return; }
+  if ($("pin").value.replace(/\D/g, "").length !== 4) { err.textContent = "Please enter your 4-digit PIN."; err.hidden = false; return; }
+  err.hidden = true; $("pin").value = ""; $("ph").value = ""; show(S.role === "seller" ? "seller" : "dash");
+});
+$("demo").addEventListener("click", () => show(S.role === "seller" ? "seller" : "dash"));
+$("out").addEventListener("click", () => { $("pin").value = ""; S.bill = null; show("login"); });
+for (const k of ["bills","pays","help"]) $("t-" + k).addEventListener("click", () => setTab(k));
+$("filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.filter = b.dataset.f; save(); renderFilters(); renderBills(); });
+$("bills").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) openBill(b.dataset.b); });
+$("shade").addEventListener("click", e => { if (e.target.id === "shade" || e.target.id === "close") closeBill(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("shade").hidden) closeBill(); });
+
+// ---------- login role switch ----------
+const ROLE = {
+  buyer: {h: "Buyer login", hint: "Use the mobile number you gave Annapurna.", pin: "Annapurna gives you this PIN when your account is set up. In this mock-up, any 4 digits will work.", demo: "Skip and see sample account", h1: "Your Annapurna account, in one place",
+    li: ["Every bill by date, with what was in it", "When each order was delivered", "How much credit you have left", "When your next payment is due"]},
+  seller: {h: "Owner login", hint: "For Annapurna's owner only.", pin: "Your own owner PIN. In this mock-up, any 4 digits will work.", demo: "Skip and see sample owner dashboard", h1: "Run your buyer accounts from one screen",
+    li: ["Create buyer accounts with a phone number and PIN", "Set each buyer's credit limit and credit days", "Upload a bill PDF, or let Tally send bills in", "See who owes what, and who is late"]}
+};
+function setRole(r) {
+  S.role = r; const R = ROLE[r];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === r));
+  $("lh").textContent = R.h; $("lhint").textContent = R.hint; $("pinnote").textContent = R.pin; $("demo").textContent = R.demo; $("lh1").textContent = R.h1;
+  $("lul").innerHTML = R.li.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join("");
+  $("lhelp").hidden = r === "seller"; $("lerr").hidden = true;
+}
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) setRole(b.dataset.r); });
+
+// ---------- owner side (sample buyers, made up) ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const newPin = () => String(1000 + Math.floor(Math.random() * 9000));
+const SB = [
+  {id: 1, name: BUYER.name, contact: "Sample manager", phone: "90000 00001", limit: BUYER.limit, days: BUYER.days, on: true, link: true},
+  {id: 2, name: "Sample Banquet Hall", contact: "Sample owner", phone: "90000 00002", limit: 100000, days: 15, on: true, dues: [["AN-1188", "2026-12-03", 41000], ["AN-1220", "2026-12-13", 45500]]},
+  {id: 3, name: "Example Hostel Mess", contact: "Sample warden", phone: "90000 00003", limit: 75000, days: 15, on: true, dues: [["AN-1205", "2026-12-08", 14250], ["AN-1244", "2026-12-21", 18500]]},
+  {id: 4, name: "Sample Dhaba and Restaurant", contact: "Sample owner", phone: "90000 00004", limit: 50000, days: 10, on: true, dues: [["AN-1233", "2026-12-17", 18400]]},
+  {id: 5, name: "Example Cafe", contact: "Sample manager", phone: "90000 00005", limit: 30000, days: 7, on: true, dues: []}
+];
+SB.forEach(b => { if (b.dues) b.dues = b.dues.map(([no, dt, amt]) => ({no, date: d(dt), amt})); });
+const SPAY = [["2026-12-15", "Example Cafe", 12600, "UPI"], ["2026-12-12", BUYER.name, 27070, "UPI"], ["2026-12-10", "Sample Dhaba and Restaurant", 16200, "Cash"], ["2026-12-09", "Sample Banquet Hall", 38000, "NEFT bank transfer"], ["2026-12-04", BUYER.name, 19360, "NEFT bank transfer"]];
+const SAMPLE_BILL = {no: "AN-1251", date: "2026-12-23", items: [["joha", 2], ["must", 1], ["toor", 20], ["sugar", 25]]};
+let nextId = 6, UB = null;
+
+function duesOf(b) {
+  const list = b.link ? unpaid.map(x => ({no: x.no, date: x.date, amt: x.total})) : b.dues;
+  return list.map(x => { const due = addDays(x.date, b.days); return {...x, due, left: dayDiff(due, TODAY)}; }).sort((a, c) => a.due - c.due);
+}
+function sumUp(b) {
+  const ds = duesOf(b), used = ds.reduce((s, x) => s + x.amt, 0), odAmt = ds.filter(x => x.left < 0).reduce((s, x) => s + x.amt, 0);
+  return {ds, used, odAmt, next: ds.find(x => x.left >= 0)};
+}
+const inDays = n => n === 0 ? "today" : "in " + n + " day" + (n === 1 ? "" : "s");
+const dueChip = x => x.left < 0 ? `<span class="chip bad">Overdue by ${-x.left} day${x.left === -1 ? "" : "s"}</span>` : x.left <= 3 ? `<span class="chip warn">Due ${inDays(x.left)}</span>` : `<span class="chip mu">Due ${fd(x.due, {day: "numeric", month: "short"})}</span>`;
+function statusChip(b, s) {
+  if (!b.on) return `<span class="chip mu">Login turned off</span>`;
+  if (s.odAmt) return `<span class="chip bad">${rs(s.odAmt)} overdue</span>`;
+  if (s.next && s.next.left <= 3) return `<span class="chip warn">${rs(s.next.amt)} due ${inDays(s.next.left)}</span>`;
+  if (s.next) return `<span class="chip mu">Next due ${fd(s.next.due, {day: "numeric", month: "short"})}</span>`;
+  return `<span class="chip ok">Nothing due</span>`;
+}
+function syncLinked() { const b = SB.find(x => x.link); BUYER.limit = b.limit; BUYER.days = b.days; calc(); }
+
+function renderSeller() {
+  syncLinked();
+  $("supd").textContent = `As of ${fdw(TODAY)}. Bills come in from Tally every morning, or you can upload a bill PDF yourself.`;
+  const all = SB.map(b => ({b, s: sumUp(b)}));
+  const total = all.reduce((t, x) => t + x.s.used, 0);
+  const odB = all.filter(x => x.s.odAmt), odAmt = odB.reduce((t, x) => t + x.s.odAmt, 0);
+  const week = all.flatMap(x => x.s.ds).filter(x => x.left >= 0 && x.left <= 7);
+  const rec = SPAY.filter(p => p[0].startsWith("2026-12")).reduce((t, p) => t + p[2], 0);
+  $("snums").innerHTML = [
+    ["To collect", rs(total), `from ${all.filter(x => x.s.used).length} buyers`, ""],
+    ["Overdue", rs(odAmt), `${odB.length} buyer${odB.length === 1 ? "" : "s"} late`, "bad"],
+    ["Due in next 7 days", rs(week.reduce((t, x) => t + x.amt, 0)), `${week.length} bill${week.length === 1 ? "" : "s"}`, ""],
+    ["Received in December", rs(rec), "so far", ""]
+  ].map(([l, v, s, c]) => `<div class="${c}"><span class="l">${l}</span><span class="big">${v}</span><span class="s">${s}</span></div>`).join("");
+  const mx = Math.max(1, ...all.map(x => x.s.used)), w = n => (n / mx * 100).toFixed(2) + "%";
+  $("sowe").innerHTML = all.slice().sort((a, c) => c.s.used - a.s.used).map(({b, s}) => `<div class="hb"><div class="t"><span>${esc(b.name)}</span><b>${rs(s.used)}</b></div><div class="bar" role="img" aria-label="${rs(s.used)} owed, ${rs(s.odAmt)} overdue"><i class="o" style="width:${w(s.odAmt)}"></i><i class="u" style="width:${w(s.used - s.odAmt)}"></i></div></div>`).join("");
+  const allDs = all.flatMap(x => x.s.ds), sum = f => allDs.filter(f).reduce((t, x) => t + x.amt, 0);
+  const grp = [["Overdue", sum(x => x.left < 0), "bad"], ["Next 7 days", sum(x => x.left >= 0 && x.left <= 7), ""], ["8 to 14 days", sum(x => x.left > 7 && x.left <= 14), ""], ["Later", sum(x => x.left > 14), ""]];
+  const gmx = Math.max(1, ...grp.map(g => g[1])), short = n => n >= 1e5 ? "₹" + (n / 1e5).toFixed(2) + "L" : n >= 1000 ? "₹" + Math.round(n / 1000) + "k" : rs(n);
+  $("swhen").innerHTML = grp.map(([l, v, c]) => `<div class="vb ${c}"><span class="v">${short(v)}</span><span class="col"><i style="height:${(v / gmx * 100).toFixed(2)}%" role="img" aria-label="${l}: ${rs(v)}"></i></span><span class="l">${l}</span></div>`).join("");
+  $("blist").innerHTML = all.map(({b, s}) => {
+    const pct = n => Math.min(100, n / b.limit * 100).toFixed(2) + "%";
+    return `<button class="brow" type="button" data-id="${b.id}">
+      <span><span class="n">${esc(b.name)}</span><span class="p">${esc(b.contact)} · +91 ${esc(b.phone)}</span></span>
+      <span class="mini"><span>${rs(s.used)} used of ${rs(b.limit)} · ${b.days} days credit</span><span class="bar"><i class="o" style="width:${pct(s.odAmt)}"></i><i class="u" style="width:${pct(s.used - s.odAmt)}"></i></span></span>
+      <span>${statusChip(b, s)}</span></button>`;
+  }).join("");
+  const ups = all.flatMap(({b, s}) => s.ds.map(x => ({...x, who: b.name}))).sort((a, c) => a.due - c.due);
+  $("sdue").innerHTML = ups.map(x => `<div class="drow"><div><div class="a">${rs(x.amt)}</div><div class="d">${esc(x.who)} · bill ${esc(x.no)} · due ${fdw(x.due)}</div></div>${dueChip(x)}</div>`).join("") || `<p class="sub">Nothing to collect.</p>`;
+  $("spays").innerHTML = SPAY.map(([dt, who, amt, mode]) => `<div class="pay"><div><div><b>${fd(d(dt))}</b> · ${esc(who)}</div><div class="d">${mode}</div></div><div class="a">${rs(amt)}</div></div>`).join("");
+}
+
+function sheet(html, focusId) { S.bill = null; $("sheet").innerHTML = html; $("shade").hidden = false; ($(focusId) || $("close")).focus(); }
+const head = (t, s) => `<div class="shd"><div><h3 id="shh">${t}</h3>${s ? `<p class="sub">${s}</p>` : ""}</div><button class="x" type="button" id="close" aria-label="Close">×</button></div>`;
+
+function manage(id, msg = "") {
+  const b = SB.find(x => x.id === id); if (!b) return; const s = sumUp(b);
+  sheet(head(esc(b.name), `${esc(b.contact)} · +91 ${esc(b.phone)}`) + `
+    <div class="facts"><div><span>Credit used</span><b>${rs(s.used)}</b></div><div><span>Credit left</span><b>${rs(b.limit - s.used)}</b></div><div><span>Overdue</span><b>${rs(s.odAmt)}</b></div><div><span>Login</span><b>${b.on ? "On" : "Turned off"}</b></div></div>
+    <form class="fgrid" id="ef" data-id="${b.id}" novalidate>
+      <div class="two">
+        <label for="eLimit">Credit limit<div class="fld"><span>₹</span><input id="eLimit" inputmode="numeric" value="${b.limit}"></div></label>
+        <label for="eDays">Credit days<div class="fld"><input id="eDays" inputmode="numeric" value="${b.days}"><span>days</span></div></label>
+      </div>
+      <span class="otpnote">Each bill is due this many days after its bill date. Changing it moves the due dates of this buyer's unpaid bills too.</span>
+      <p class="err" id="eerr" hidden></p>
+      <button class="btn" type="submit">Save changes</button>
+      ${msg ? `<p class="okmsg">${msg}</p>` : ""}
+    </form>
+    <div class="sec"><h4>PIN</h4><p class="sub">If the buyer forgets their PIN, make a new one and tell them. Their old PIN stops working.</p><div id="pinout"></div><button class="btn ghost" type="button" id="rpin">Reset PIN</button></div>
+    <div class="sec"><h4>Login</h4><p class="sub">${b.on ? "Turn off their login if they stop buying from you. Their bills stay saved." : "Their login is off. Turn it on to let them see their account again."}</p><button class="btn ghost" type="button" id="tog">${b.on ? "Turn off login" : "Turn login back on"}</button></div>
+    <div class="sec"><h4>Unpaid bills</h4>${s.ds.map(x => `<div class="drow"><div><div class="a">${rs(x.amt)}</div><div class="d">Bill ${esc(x.no)} · billed ${fd(x.date, {day: "numeric", month: "short"})} · due ${fdw(x.due)}</div></div>${dueChip(x)}</div>`).join("") || `<p class="sub">None.</p>`}
+      ${b.link ? `<button class="btn ghost" type="button" id="asbuyer">See what this buyer sees</button>` : ""}</div>`);
+}
+function saveBuyer(f) {
+  const id = +f.dataset.id, b = SB.find(x => x.id === id);
+  const lim = +$("eLimit").value.replace(/\D/g, ""), days = +$("eDays").value.replace(/\D/g, "");
+  if (!lim || !days || days > 90) { $("eerr").textContent = "Enter a credit limit above zero and credit days from 1 to 90."; $("eerr").hidden = false; return; }
+  b.limit = lim; b.days = days; renderSeller(); manage(id, `Saved. Bills are now due ${days} days after the bill date.`);
+}
+
+function create() {
+  sheet(head("Create buyer account", "Fill this in once. The buyer then logs in with their mobile number and PIN.") + `
+    <form class="fgrid" id="cf" novalidate autocomplete="off">
+      <p class="otpnote">Demo only: use made-up details. Nothing here is saved or sent.</p>
+      <label for="cName">Business name<div class="fld"><input id="cName" autocomplete="off" placeholder="Hotel, restaurant or caterer"></div></label>
+      <label for="cTally">Name in Tally<div class="fld"><input id="cTally" autocomplete="off" placeholder="Their ledger name in Tally"></div><span class="otpnote">So their bills from Tally go into this account.</span></label>
+      <div class="two">
+        <label for="cContact">Contact person<div class="fld"><input id="cContact" autocomplete="off"></div></label>
+        <label for="cPhone">Mobile number<div class="fld"><span>+91</span><input id="cPhone" inputmode="numeric" maxlength="10" autocomplete="off"></div></label>
+      </div>
+      <div class="two">
+        <label for="cLimit">Credit limit<div class="fld"><span>₹</span><input id="cLimit" inputmode="numeric" value="50000"></div></label>
+        <label for="cDays">Credit days<div class="fld"><input id="cDays" inputmode="numeric" value="15"><span>days</span></div></label>
+      </div>
+      <div><b style="font-size:15px">Login PIN</b><div class="pinbox" style="margin-top:6px"><b id="cpinv">${newPin()}</b><button class="lnk" type="button" id="cpin">Make a new PIN</button></div></div>
+      <p class="err" id="cerr" hidden></p>
+      <button class="btn" type="submit">Create account</button>
+    </form>`, "cName");
+}
+function createBuyer() {
+  const v = id => $(id).value.trim(), phone = v("cPhone").replace(/\D/g, ""), lim = +v("cLimit").replace(/\D/g, ""), days = +v("cDays").replace(/\D/g, "");
+  const err = !v("cName") ? "Enter the business name." : phone.length !== 10 ? "Enter a 10-digit mobile number." : !lim ? "Enter a credit limit." : !days || days > 90 ? "Enter credit days from 1 to 90." : "";
+  if (err) { $("cerr").textContent = err; $("cerr").hidden = false; return; }
+  const pin = $("cpinv").textContent;
+  const b = {id: nextId++, name: v("cName"), tally: v("cTally") || v("cName"), contact: v("cContact") || "No contact name", phone: phone.slice(0, 5) + " " + phone.slice(5), limit: lim, days, on: true, dues: []};
+  SB.push(b); renderSeller();
+  sheet(head("Account created", esc(b.name)) + `
+    <p style="margin-top:14px">Give the buyer these details so they can log in:</p>
+    <div class="facts"><div><span>Mobile number</span><b>+91 ${esc(b.phone)}</b></div><div><span>PIN</span><b>${pin}</b></div><div><span>Credit limit</span><b>${rs(lim)}</b></div><div><span>Credit days</span><b>${days} days</b></div></div>
+    <p class="otpnote">Their bills show up as soon as Tally has a bill in their name, or when you upload one. In the real version, these details could go to the buyer on WhatsApp.</p>
+    <button class="btn" type="button" id="done" style="margin-top:16px">Done</button>`, "done");
+}
+
+function upload() {
+  const opts = SB.filter(b => b.on).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
+  sheet(head("Upload a bill", "Pick the buyer, then choose the bill PDF from Tally.") + `
+    <div class="fgrid">
+      <label for="ubuyer">Buyer<div class="fld"><select id="ubuyer" style="border:0;background:transparent;color:inherit;width:100%;font:inherit;font-size:17px;padding:12px 0;outline:0">${opts}</select></div></label>
+      <label for="ufile">Bill PDF<div class="fld"><input id="ufile" type="file" accept="application/pdf,.pdf" style="font-size:15px;letter-spacing:0"></div></label>
+      <button class="btn ghost" type="button" id="sample">No PDF handy? Use a sample bill</button>
+      <p class="otpnote">In this demo, any file you choose is read as the same sample bill. Nothing is uploaded and the file never leaves your phone.</p>
+    </div>`, "ubuyer");
+}
+function readBill(name) {
+  const b = SB.find(x => x.id === +$("ubuyer").value); if (!b) return;
+  sheet(head("Reading the bill", esc(name)) + `<div class="fgrid"><div class="bar"><i class="u" id="prog" style="width:5%;transition:width 1.2s"></i></div><p class="sub">Finding the bill number, date, items and total.</p></div>`);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const p = $("prog"); if (p) p.style.width = "100%"; }));
+  setTimeout(() => { if ($("prog")) check(b); }, 1400);
+}
+function check(b) {
+  const lines = SAMPLE_BILL.items.map(([c, q]) => { const [n, u, r] = P[c]; return {c, n, u, r, q, amt: r * q}; }), tot = lines.reduce((t, l) => t + l.amt, 0);
+  UB = {b, lines};
+  sheet(head("Check the bill", `Fix anything that was read wrong, then add it to ${esc(b.name)}'s account.`) + `
+    <form class="fgrid" id="uf" novalidate>
+      <div class="two">
+        <label for="uno">Bill number<div class="fld"><input id="uno" value="${SAMPLE_BILL.no}"></div></label>
+        <label for="udate">Bill date<div class="fld"><input id="udate" type="date" value="${SAMPLE_BILL.date}"></div></label>
+      </div>
+      <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>${lines.map(l => `<tr><td>${l.n}<br><small class="sub">${l.u}</small></td><td class="r">${l.q}</td><td class="r">${rs(l.r)}</td><td class="r">${rs(l.amt)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3">Total</td><td class="r">${rs(tot)}</td></tr></tfoot></table>
+      <div class="facts"><div><span>This buyer's credit days</span><b>${b.days} days</b></div><div><span>Payment due</span><b id="udue"></b></div></div>
+      <p class="err" id="uerr" hidden></p>
+      <button class="btn" type="submit">Add to ${esc(b.name)}'s account</button>
+    </form>`, "uno");
+  updDue();
+}
+function updDue() { const v = $("udate")?.value; if (!v || !UB || !$("udue")) return; $("udue").textContent = fdw(addDays(d(v), UB.b.days)); }
+function confirmBill() {
+  const no = $("uno").value.trim(), dt = $("udate").value;
+  if (!no || !dt) { $("uerr").textContent = "Enter the bill number and the bill date."; $("uerr").hidden = false; return; }
+  const {b, lines} = UB, tot = lines.reduce((t, l) => t + l.amt, 0);
+  if (b.link) { BILLS.unshift([no, dt, null, null, lines.map(l => [l.c, l.q])]); BILLS.sort((a, c) => c[1].localeCompare(a[1])); calc(); }
+  else b.dues.push({no, date: d(dt), amt: tot});
+  renderSeller();
+  sheet(head("Bill added", esc(b.name)) + `
+    <div class="facts"><div><span>Bill</span><b>${esc(no)}</b></div><div><span>Amount</span><b>${rs(tot)}</b></div><div><span>Bill date</span><b>${fdw(d(dt))}</b></div><div><span>Payment due</span><b>${fdw(addDays(d(dt), b.days))}</b></div></div>
+    <p class="otpnote">The buyer can see this bill in their account now, with each item.</p>
+    <button class="btn" type="button" id="done" style="margin-top:16px">Done</button>`, "done");
+}
+
+$("sheet").addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "ef") saveBuyer(e.target);
+  if (e.target.id === "cf") createBuyer();
+  if (e.target.id === "uf") confirmBill();
+});
+$("sheet").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const ef = $("ef"), id = ef ? +ef.dataset.id : 0;
+  if (t.id === "rpin") $("pinout").innerHTML = `<div class="pinbox"><span>New PIN to give the buyer</span><b>${newPin()}</b></div>`;
+  if (t.id === "tog") { const b = SB.find(x => x.id === id); b.on = !b.on; renderSeller(); manage(id, b.on ? "Login turned back on." : "Login turned off."); }
+  if (t.id === "asbuyer") { closeBill(); setRole("buyer"); show("dash"); }
+  if (t.id === "cpin") $("cpinv").textContent = newPin();
+  if (t.id === "done") closeBill();
+  if (t.id === "sample") readBill("Sample bill.pdf");
+});
+$("sheet").addEventListener("change", e => {
+  if (e.target.id === "ufile" && e.target.files && e.target.files[0]) readBill(e.target.files[0].name);
+  if (e.target.id === "udate") updDue();
+});
+$("sheet").addEventListener("input", e => { if (e.target.id === "udate") updDue(); });
+$("blist").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) manage(+b.dataset.id); });
+$("newb").addEventListener("click", create);
+$("upb").addEventListener("click", upload);
+$("sout").addEventListener("click", () => show("login"));
+
+setRole("buyer");
+show("login");
+}
+</script>
+</body>
+</html>
