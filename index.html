@@ -91,7 +91,7 @@ and change og:image above to https://www.your-domain.in/images/og-image.png -->
 <ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
 <circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
 <path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#B95306" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Kitchen supplies · Guwahati</small></span></a>
-    <nav aria-label="Sections"><a href="#order">How to order</a><a href="#areas">Delivery</a><a href="#catalog">Catalog</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#catalog">Catalog</a><a href="#order">How to order</a><a href="#areas">Delivery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
     <span style="display:flex;align-items:center;gap:16px"><a class="mcat" href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Catalog</a><a class="btn line blog" href="demo/?as=buyer" aria-label="Buyer login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buyer login</span></a><a class="btn red js-wa" href="#" data-msg="Hi Annapurna, I'd like today's rate list."><svg><use href="#wa"/></svg><span>Order on WhatsApp</span></a></span>
   </div>
 </header>
@@ -142,9 +142,22 @@ and change og:image above to https://www.your-domain.in/images/og-image.png -->
   </div>
 </section>
 
+<section class="band cat" id="catalog">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-r>Catalog</span><h2 data-r>Ask today's rate on any item</h2></div><p class="lede" data-r>Rates move with the market, so every item has a button that asks us on WhatsApp. We reply with today's price.</p></div>
+    <div class="ctools">
+      <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search items, like dal, jeera or ketchup" aria-label="Search the catalog" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    </div>
+    <div id="cats"></div>
+    <noscript><p class="noscript">Our full catalog needs JavaScript to show. Send us your list on WhatsApp at +91 60022 09529 and we will reply with today's rates.</p></noscript>
+    <p class="note">All major brands available. Tell us your preferred brand or budget on WhatsApp, in bulk packs or custom quantities.</p>
+  </div>
+</section>
+
 <section class="band how" id="order">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow" data-r>How to order</span><h2 data-r>Ordering takes three steps</h2></div><p class="lede" data-r>No app and no login. Everything happens on WhatsApp.</p></div>
+    <div class="head"><div><span class="eyebrow" data-r>How to order</span><h2 data-r>Ordering takes three steps</h2></div><p class="lede" data-r>No app to download. Everything happens on WhatsApp.</p></div>
     <ol class="steps3">
       <li class="step" data-r><span class="n">1</span><h3>Send your list</h3><p>WhatsApp us the items and quantities your kitchen needs.</p></li>
       <li class="step" data-r style="transition-delay:.1s"><span class="n">2</span><h3>Get today's rates</h3><p>We reply the same day with the day's wholesale rates.</p></li>
@@ -167,7 +180,7 @@ and change og:image above to https://www.your-domain.in/images/og-image.png -->
       <div><span><b>Aura</b><small>Zoo Road</small></span></div>
       <div><span><b>Bombay Brasserie</b><small>Near Central Mall</small></span></div>
     </div>
-    <div class="seg" data-r><span><b>10+</b> restaurants</span><span><b>10+</b> hostels and schools</span><span><b>10+</b> NGOs and old age homes</span></div>
+    <div class="seg" data-r><span><b>30+</b> kitchens and institutions supplied, from restaurants and cafes to hostels, schools, NGOs and old age homes</span></div>
   </div>
 </section>
 
@@ -188,18 +201,6 @@ and change og:image above to https://www.your-domain.in/images/og-image.png -->
       <div class="net" id="net" role="img" aria-label="Animated delivery network: lines spread from the Fancy Bazar and Hatigaon shops to areas across Guwahati, including North Guwahati across the Brahmaputra"></div>
       <figcaption>Illustration. Dots show areas we deliver to, not individual clients.</figcaption>
     </figure>
-  </div>
-</section>
-<section class="band cat" id="catalog">
-  <div class="wrap">
-    <div class="head"><div><span class="eyebrow" data-r>Catalog</span><h2 data-r>Ask today's rate on any item</h2></div><p class="lede" data-r>Rates move with the market, so every item has a button that asks us on WhatsApp. We reply with today's price.</p></div>
-    <div class="ctools">
-      <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search items, like dal, jeera or ketchup" aria-label="Search the catalog" autocomplete="off"></label>
-      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-    </div>
-    <div id="cats"></div>
-    <noscript><p class="noscript">Our full catalog needs JavaScript to show. Send us your list on WhatsApp at +91 60022 09529 and we will reply with today's rates.</p></noscript>
-    <p class="note">All major brands available. Tell us your preferred brand or budget on WhatsApp, in bulk packs or custom quantities.</p>
   </div>
 </section>
 

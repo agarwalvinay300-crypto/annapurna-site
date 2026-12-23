@@ -656,3 +656,27 @@ button.ownbtn{border:0;cursor:pointer}
 @keyframes bump{from{transform:translateY(0)}to{transform:translateY(-.8px)}}
 @media(prefers-reduced-motion:reduce){.van{animation:none;left:calc(100% - 92px)}.van .vb,.van .trail,.van .dust circle,.van .spd,.dlv strong b{animation:none}.van .trail{opacity:0}.tick{animation:none;opacity:1;transform:none}}
 [hidden]{display:none!important}
+/* review fixes (Dec 23): headline shows at once, darker client names, compact basket and map on phones */
+.hx-copy.enter>*{opacity:1;transform:none;animation:none}
+.wall b{color:var(--maind);opacity:1}
+.wall small{color:var(--tx);opacity:.75}
+.seg{font-size:16px;color:var(--tx)}.seg b{color:var(--main);font-size:18px}
+@media(max-width:600px){
+  .hero.hx .play{border-radius:26px;padding:16px 12px 14px}
+  .hero.hx .playhd{flex-direction:row;justify-content:flex-start;text-align:left;padding-inline:4px;gap:10px}
+  .hero.hx .playhd .hint{font-size:13px;line-height:1.3}
+  .hx-badge{display:none}
+  .shelf{display:flex;overflow-x:auto;gap:8px;padding:10px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf .item{flex:0 0 74px;scroll-snap-align:start;font-size:11px}
+  .shelf .item svg{max-width:42px}
+  .bwrap{margin-top:8px}
+  .basket{width:150px}
+  .hx-marq{margin-top:28px}
+  .netband{padding-top:52px;padding-bottom:52px}
+  .netband .legend,.netfig figcaption,.mini span{display:none}
+  .minishops{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .mini{padding:12px 14px}.mini b{font-size:14.5px}.mini em{margin-top:2px;font-size:13px}
+  .netfig{margin-top:-4px}
+  .net{border-radius:18px}
+}
