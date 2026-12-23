@@ -157,7 +157,7 @@ const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const hiOf = n => HIB[n] && !sameName(HIB[n], n) ? HIB[n] : '';
 const CAT = window.CATALOG.map(c => [c.name, c.icon, '', '', c.items, c.drawing, c.photo]);
 const total = CAT.reduce((n,c) => n + c[4].length, 0);
-{ const ni = document.getElementById('nitems'); if (ni) ni.dataset.n = Math.floor(total/10)*10; }
+{ const ni = document.getElementById('nitems'), n = Math.floor(total/10)*10; if (ni) ni.dataset.n = n; document.querySelectorAll('[data-nitems]').forEach(e => e.textContent = n + '+'); }
 const slug = s => s.toLowerCase().replace(/[^a-z]+/g,'-');
 const ico = (k,bg,fg,cls='ic') => `<span class="${cls}" ><svg><use href="#i-${k}"/></svg></span>`;
 const split = n => { const m = n.match(/^(.*?)\s*\((.*)\)$/); return m ? [m[1], m[2]] : [n, '']; };
@@ -192,13 +192,21 @@ qrender();
 document.getElementById('hf').addEventListener('submit', e => { e.preventDefault(); q.value = document.getElementById('hq').value; pick('all'); document.getElementById('catalog').scrollIntoView(); });
 draw();
 
+/* GST and FSSAI numbers come from js/site-config.js; the line stays hidden until one is filled */
+{
+const r = SITE.registration || {}, parts = [];
+if (r.gstin) parts.push('GSTIN ' + r.gstin);
+if (r.fssai) parts.push('FSSAI licence no. ' + r.fssai);
+if (parts.length) document.querySelectorAll('[data-regs]').forEach(el => { el.textContent = parts.join('  ·  '); el.hidden = false; });
+}
+
 /* delivery network */
 {
 const net = document.getElementById('net');
 const W = 1000, H = 600, B = {lo:91.675, hi:91.845, la:26.222, lb:26.112};
 const Q = (la,lg) => [ (lg-B.lo)/(B.hi-B.lo)*W, (B.la-la)/(B.la-B.lb)*H ];
 const f = v => v.toFixed(1);
-const HUBS = [['Fancy Bazar shop',26.1845,91.7465,'hubl l'],['Hatigaon shop',26.1350,91.7960,'hubl r']].map(([n,a,b,k]) => ({n, k, p:Q(a,b)}));
+const HUBS = [['Fancy Bazar shop',26.1845,91.7465,'hubl'],['Hatigaon big store',26.1350,91.7960,'hubl']].map(([n,a,b,k]) => ({n, k, p:Q(a,b)}));
 const AR = [['North Guwahati',26.2135,91.718,''],['Maligaon',26.160,91.693,'m'],['Bharalumukh',26.177,91.731,'m'],['Paltan Bazar',26.1786,91.7537,'m'],['Uzan Bazar',26.188,91.762,''],['Chandmari',26.182,91.779,'m'],['Zoo Road',26.169,91.781,''],['GS Road',26.155,91.772,'l'],['Ganeshguri',26.1475,91.783,'m l'],['Dispur',26.141,91.789,'m l'],['Kahilipara',26.127,91.765,'m l'],['Beltola',26.120,91.799,''],['Six Mile',26.133,91.815,''],['Khanapara',26.122,91.830,'m l']];
 const d2 = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
 const curve = (a,b,k) => { const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, dx=b[0]-a[0], dy=b[1]-a[1]; return `M${f(a[0])} ${f(a[1])}Q${f(mx-dy*k)} ${f(my+dx*k)} ${f(b[0])} ${f(b[1])}`; };
@@ -218,7 +226,7 @@ nodes.forEach((o,i) => {
   lbl += `<span class="nlbl ${o.k}" style="${pc(...o.p)};transition-delay:${(t+.8).toFixed(2)}s">${esc(o.n)}</span>`;
 });
 let HB = '';
-HUBS.forEach(h => { const [x,y] = h.p.map(f); HB += `<g class="nh"><circle cx="${x}" cy="${y}" r="78" fill="url(#nhg)"/><circle class="ring" cx="${x}" cy="${y}" r="16" fill="none" stroke="#DCAAB0" stroke-width="2"/><circle class="ring" style="animation-delay:1.3s" cx="${x}" cy="${y}" r="16" fill="none" stroke="#DCAAB0" stroke-width="2"/><circle cx="${x}" cy="${y}" r="15" fill="#7C1F2B" stroke="#420F16" stroke-width="4"/><circle cx="${x}" cy="${y}" r="5" fill="#420F16"/></g>`; lbl += `<span class="nlbl ${h.k}" style="${pc(...h.p)}">${esc(h.n)}</span>`; });
+HUBS.forEach(h => { const [x,y] = h.p.map(f); HB += `<g class="nh" transform="translate(${x} ${y})"><circle r="78" fill="url(#nhg)"/><ellipse class="pinsh" rx="15" ry="5.5"/><circle class="ring" r="16" fill="none" stroke-width="2"/><circle class="ring" style="animation-delay:1.3s" r="16" fill="none" stroke-width="2"/><path class="pin" d="M0 0C-5 -11 -18 -19 -18 -32A18 18 0 1 1 18 -32C18 -19 5 -11 0 0Z"/><path class="pinic" d="M-8 -36h16l-2 -6h-12zM-7 -35h14v10h-14z"/></g>`; lbl += `<span class="nlbl ${h.k}" style="${pc(...h.p)}">${esc(h.n)}</span>`; });
 const [rx, ry] = Q(26.2085,91.80);
 lbl += `<span class="nlbl river" style="${pc(rx,ry)}">Brahmaputra</span>`;
 net.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>

@@ -8,6 +8,9 @@ window.SITE = {
     whatsapp: { number: "916002209529", display: "+91 60022 09529", },
     call:     { number: "919864136148", display: "+91 98641 36148" }
   },
+  // GST and FSSAI numbers: type them between the quotes, e.g. gstin: "18ABCDE1234F1Z5".
+  // While both are empty, the line in the footer and under "Trusted by" stays hidden.
+  registration: { gstin: "", fssai: "" },
   // Where buyers' uploaded item lists are saved (this key is the public one, safe on the website)
   supabase: { url: "https://niautbvpfwtkvvrnfrhh.supabase.co", key: "sb_publishable_yq1Fb_btlqIuXKvZ2flo1w_8trM6_KF" },
   shops: [

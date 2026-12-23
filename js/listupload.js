@@ -31,7 +31,7 @@ function open(scroll) {
 }
 btn.addEventListener('click', () => form.hidden ? open(false) : (form.hidden = true, btn.setAttribute('aria-expanded', 'false')));
 // the quote list drawer and the bottom bar point here too
-for (const id of ['qownl', 'qbown']) { const a = $(id); if (!a) continue;
+for (const id of ['qownl', 'qbown', 'hupl']) { const a = $(id); if (!a) continue;
   a.removeAttribute('target'); a.href = '#catalog';
   a.addEventListener('click', e => { e.preventDefault(); const c = document.querySelector('.qwrap'); if (c && !c.hidden) { const x = document.querySelector('[data-qclose],.qx,#qclose'); x ? x.click() : (c.hidden = true, document.documentElement.classList.remove('qlock')); } open(true); });
 }
