@@ -244,3 +244,44 @@ window.CATALOG = [
     ]
   },
 ];
+
+/* Hindi names, in English letters, for items people often don't know by their English name.
+   Shown big on top of that item, with the English name below. Add or remove lines here. */
+window.CATALOG_HI = {
+"Parboiled rice": "Usna chawal",
+"Broken rice": "Tuta chawal",
+"Poha (chira)": "Chira",
+"Puffed rice (muri)": "Muri",
+"Toor (arhar) dal": "Arhar dal",
+"Black chana": "Kala chana",
+"Cumin (jeera)": "Jeera",
+"Cloves (laung)": "Laung",
+"Dry red chilli": "Sukhi lal mirchi",
+"Black pepper": "Kali mirch",
+"Mace": "Javitri",
+"Cinnamon (dalchini)": "Dalchini",
+"Mustard seeds": "Rai (sarson)",
+"Fennel (mouri)": "Saunf",
+"Bay leaf (tej patta)": "Tej patta",
+"Nutmeg (jaiphal)": "Jaiphal",
+"Cardamom (ilaichi)": "Elaichi",
+"Star anise": "Chakra phool",
+"Turmeric (haldi)": "Haldi powder",
+"Red chilli powder": "Mirchi powder",
+"Coriander (dhania) powder": "Dhaniya powder",
+"Cumin (jeera) powder": "Jeera powder",
+"Jaggery": "Gur",
+"Rock salt": "Sendha namak",
+"Black salt": "Kala namak",
+"Baking soda": "Khane ka soda",
+"Yeast": "Khameer",
+"Mustard paste": "Kasundi",
+"Vinegar": "Sirka",
+"Fresh cream": "Malai",
+"Mawa": "Khoya",
+"Walnuts": "Akhrot",
+"Raisins": "Kishmish",
+"Dates": "Khajur",
+"Saffron (kesar)": "Kesar",
+"Food colour": "Khane ka rang"
+};

@@ -17,7 +17,7 @@ const inDays = n => n === 0 ? "today" : "in " + n + " day" + (n === 1 ? "" : "s"
 const MODES = ["UPI", "Cash", "Cheque", "NEFT bank transfer", "Other"];
 
 let sb = null, TODAY = new Date();
-let buyers = [], bills = [], pays = [];
+let buyers = [], bills = [], pays = [], lists = [];
 
 function nice(e) {
   const m = (e && e.message) || "";
@@ -111,15 +111,16 @@ function render() {
 
 async function load() {
   $("serr").hidden = true;
-  const [r1, r2, r3] = await Promise.all([
+  const [r1, r2, r3, r4] = await Promise.all([
     sb.from("buyers").select("id,name,tally_name,contact,phone,credit_limit,credit_days,login_enabled,created_at").order("name"),
     sb.from("bills").select("id,buyer_id,bill_no,bill_date,delivered_on,paid_on,total,source,bill_items(id,item_name,unit,qty,rate,amount)").order("bill_date", {ascending: false}),
-    sb.from("payments").select("id,buyer_id,bill_id,paid_on,amount,mode,note,created_at").order("paid_on", {ascending: false}).order("id", {ascending: false})
+    sb.from("payments").select("id,buyer_id,bill_id,paid_on,amount,mode,note,created_at").order("paid_on", {ascending: false}).order("id", {ascending: false}),
+    sb.from("list_uploads").select("id,business_name,phone,note,file_path,file_type,status,created_at").order("created_at", {ascending: false}).limit(100)
   ]);
-  const e = r1.error || r2.error || r3.error;
+  const e = r1.error || r2.error || r3.error || r4.error;
   if (e) { $("serr").textContent = "Couldn't load your data: " + nice(e); $("serr").hidden = false; return false; }
-  buyers = r1.data; bills = r2.data; pays = r3.data;
-  render(); return true;
+  buyers = r1.data; bills = r2.data; pays = r3.data; lists = r4.data;
+  render(); renderLists(); return true;
 }
 
 // ---------- sheets ----------
@@ -365,6 +366,44 @@ $("seller").addEventListener("click", e => {
   if (t.id === "addp") return addPay(0, 0);
   if (t.id === "sreload") return load();
   if (t.id === "sout" && window.annapurnaSignOut) return window.annapurnaSignOut();
+});
+
+// ---------- lists that buyers uploaded on the website ----------
+function renderLists() {
+  const box = $("slists"), n = lists.filter(x => x.status === "new").length;
+  $("slh").textContent = n ? `Uploaded lists (${n} new)` : "Uploaded lists";
+  if (!lists.length) { box.innerHTML = `<p class="sub empty">No lists yet. When a buyer uploads a photo or PDF of their item list on the website, it shows up here.</p>`; return; }
+  box.innerHTML = lists.map(x => {
+    const t = new Date(x.created_at), kind = x.file_type === "application/pdf" ? "PDF" : "Photo";
+    return `<div class="lrow"><div class="lmain"><b>${esc(x.business_name)}</b> ${x.status === "new" ? `<span class="chip warn">New</span>` : `<span class="chip mu">Seen</span>`}
+      <p class="sub">${kind} · ${fdw(t)}, ${t.toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"})} · <a href="tel:+91${esc(x.phone)}">${ph(x.phone)}</a> · <a href="https://wa.me/91${esc(x.phone)}" target="_blank" rel="noopener">WhatsApp</a></p>
+      ${x.note ? `<p class="lnote">${esc(x.note)}</p>` : ""}<p class="err" id="lerr${x.id}" role="alert" hidden></p></div>
+      <div class="lacts"><button class="btn sm" type="button" data-lopen="${x.id}">Open list</button>${x.status === "new" ? `<button class="lnk" type="button" data-lseen="${x.id}">Mark seen</button>` : ""}<button class="lnk danger" type="button" data-ldel="${x.id}">Delete</button></div></div>`;
+  }).join("");
+}
+$("slists").addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const id = +(t.dataset.lopen || t.dataset.lseen || t.dataset.ldel), x = lists.find(y => y.id === id); if (!x) return;
+  const err = m => fail("lerr" + id, m);
+  if (t.dataset.lopen) {
+    const w = window.open("", "_blank"); t.disabled = true;
+    const {data, error} = await sb.storage.from("list-uploads").createSignedUrl(x.file_path, 600); t.disabled = false;
+    if (error || !data) { w && w.close(); return err(error && /not found/i.test(error.message) ? "This file is missing. The upload may not have finished." : error); }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+    if (x.status === "new") { const r = await sb.from("list_uploads").update({status: "seen"}).eq("id", id); if (!r.error) { x.status = "seen"; renderLists(); } }
+  }
+  if (t.dataset.lseen) {
+    t.disabled = true; const {error} = await sb.from("list_uploads").update({status: "seen"}).eq("id", id); t.disabled = false;
+    if (error) return err(error); x.status = "seen"; renderLists();
+  }
+  if (t.dataset.ldel) {
+    if (!confirm(`Delete the list from ${x.business_name}? This can't be undone.`)) return;
+    t.disabled = true;
+    const r1 = await sb.storage.from("list-uploads").remove([x.file_path]);
+    if (r1.error) { t.disabled = false; return err(r1.error); }
+    const {error} = await sb.from("list_uploads").delete().eq("id", id); t.disabled = false;
+    if (error) return err(error); lists = lists.filter(y => y.id !== id); renderLists();
+  }
 });
 
 window.annapurnaStart = async client => { sb = client; return load(); };

@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---acc:light-dark(#7A1F2B,#E07A88);--main:light-dark(#4A111A,#2A0B10);
+--acc:light-dark(#B95306,#F2A65A);--main:light-dark(#3D1D04,#2B1604);
 --bg:light-dark(#FFFFFF,#17120F);--bg2:light-dark(#F4F2F0,#221A16);--card:light-dark(#FFFFFF,#211915);
 --ink:light-dark(#1F1A17,#F3EAE0);--mu:light-dark(#6A5E55,#B9AA9C);--ln:light-dark(#E6E1DC,#3A2E27);
---ok:light-dark(#1E7A45,#6FD39A);--okb:light-dark(#E3F3E9,#173326);
+--ok:light-dark(#15803D,#6FD39A);--okb:light-dark(#E3F3E9,#173326);
 --warn:light-dark(#9A5B00,#F2B65A);--warnb:light-dark(#FFF1D9,#3A2A12);
 --bad:light-dark(#B42318,#FF8A80);--badb:light-dark(#FDE7E4,#3D1714)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,10 +26,10 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sample{background:var(--main);color:#F5E2CC;font-size:13px;text-align:center;padding:7px 14px}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
-.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#7A1F2B;flex:none}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#B95306;flex:none}
 .logo small{display:block;font:500 12px/1.2 Inter,sans-serif;opacity:.75;letter-spacing:0}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:#7A1F2B;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
-.btn:hover{background:#922838}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:#B95306;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.btn:hover{background:#A34905}
 .btn.ghost{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--ln)}
 .lnk{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:10px 4px;min-height:44px}
 [hidden]{display:none!important}
@@ -37,7 +37,7 @@ button,input{font:inherit;color:inherit}
 /* login */
 #login{min-height:calc(100dvh - 34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .lside{background:var(--main);color:#fff;padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative;overflow:hidden}
-.lside::after{content:"";position:absolute;right:-20%;bottom:-30%;width:80%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(224,122,136,.35),transparent);pointer-events:none}
+.lside::after{content:"";position:absolute;right:-20%;bottom:-30%;width:80%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(242,166,90,.35),transparent);pointer-events:none}
 .lside h1{font-size:clamp(30px,4.5vw,48px);line-height:1.08}
 .lside ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:16px;color:#F5E2CC}
 .lside li{display:flex;gap:10px;align-items:flex-start}
@@ -90,7 +90,7 @@ main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;g
 .nums .left .big{color:var(--ok)}
 .bar{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
-.bar .u{background:#7A1F2B}.bar .o{background:var(--bad)}
+.bar .u{background:#B95306}.bar .o{background:var(--bad)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin-top:10px}
 .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .due{display:grid;gap:10px;margin-top:14px}
@@ -105,7 +105,7 @@ main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;g
 .tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
 .filters button{border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mu)}
-.filters button[aria-pressed=true]{background:#7A1F2B;border-color:#7A1F2B;color:#fff}
+.filters button[aria-pressed=true]{background:#B95306;border-color:#B95306;color:#fff}
 .bills{display:grid;gap:10px}
 .bill{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;cursor:pointer}
 .bill:hover{border-color:var(--acc)}
@@ -182,7 +182,7 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 .vbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:220px;margin-top:16px}
 .vb{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;text-align:center}
 .vb .col{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--ln)}
-.vb .col i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:#7A1F2B;min-height:3px}
+.vb .col i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:#B95306;min-height:3px}
 .vb.bad .col i{background:var(--bad)}
 .vb .v{font-weight:700;font-size:14px;white-space:nowrap}
 .vb.bad .v{color:var(--bad)}
@@ -209,6 +209,14 @@ button.drowb:hover{background:var(--bg2)}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px}
 .lnk.danger{color:var(--bad)}
 .serr{margin:12px 0}
+.lcardu{margin:0 0 18px}
+.lrow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:14px 2px;border-top:1px solid var(--ln)}
+.lrow:first-child{border-top:0}
+.lmain{flex:1 1 260px;min-width:0}
+.lmain .sub{margin:4px 0 0}
+.lmain .sub a{color:inherit}
+.lnote{margin:6px 0 0;font-size:15px;white-space:pre-wrap}
+.lacts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -216,7 +224,7 @@ button.drowb:hover{background:var(--bg2)}
 
 <section id="gate">
   <div class="lside">
-    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#B95306"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
 <path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
 <ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
 <ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
@@ -232,7 +240,7 @@ button.drowb:hover{background:var(--bg2)}
 <rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
 <ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
 <circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
-<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#B95306" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
     <h1>Run your buyer accounts from one screen</h1>
     <ul>
       <li><b>1</b><span>Create buyer accounts with a phone number and PIN</span></li>
@@ -263,7 +271,7 @@ button.drowb:hover{background:var(--bg2)}
 <div id="ownerapp" hidden>
 <section id="seller">
   <header><div class="hrow">
-    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7A1F2B"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
+    <div class="logo"><i><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#B95306"/><g fill="#FFFFFF"><g transform="rotate(-42 32 31) translate(32 31) scale(0.8) translate(-32 -31)">
 <path d="M32 31V14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
 <ellipse cx="32" cy="11.4" rx="2.1" ry="3.4"/>
 <ellipse cx="29.6" cy="16.6" rx="1.9" ry="3.1" transform="rotate(-30 29.6 16.6)"/><ellipse cx="34.4" cy="16.6" rx="1.9" ry="3.1" transform="rotate(30 34.4 16.6)"/>
@@ -279,7 +287,7 @@ button.drowb:hover{background:var(--bg2)}
 <rect x="18" y="30" width="28" height="5.5" rx="2.75"/>
 <ellipse cx="32" cy="45" rx="18.5" ry="12.5"/>
 <circle cx="12.6" cy="42.5" r="2.6"/><circle cx="51.4" cy="42.5" r="2.6"/></g>
-<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#7A1F2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
+<path d="M15.5 44.5Q32 50 48.5 44.5" stroke="#B95306" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
     <button class="lnk" id="sout" type="button">Log out</button>
   </div></header>
   <main>
@@ -288,9 +296,10 @@ button.drowb:hover{background:var(--bg2)}
       <div class="btns"><button class="btn ghost sm" id="addp" type="button">Record a payment</button><button class="btn ghost sm" id="addb" type="button">+ Add a bill</button><button class="btn sm" id="newb" type="button">+ Create buyer account</button></div>
     </div>
     <p class="err serr" id="serr" role="alert" hidden></p>
+    <div class="card lcardu"><h3 id="slh">Uploaded lists</h3><p class="sub">Item lists that buyers sent from the website. Only your owner login can open them.</p><div id="slists"></div></div>
     <div class="snums" id="snums"></div>
     <div class="top">
-      <div class="card"><h3>Owed by each buyer</h3><p class="sub">Biggest first. The red part is overdue.</p><div class="hbars" id="sowe"></div><div class="legend"><span><b style="background:var(--bad)"></b>Overdue</span><span><b style="background:#7A1F2B"></b>Not yet due</span></div></div>
+      <div class="card"><h3>Owed by each buyer</h3><p class="sub">Biggest first. The red part is overdue.</p><div class="hbars" id="sowe"></div><div class="legend"><span><b style="background:var(--bad)"></b>Overdue</span><span><b style="background:#B95306"></b>Not yet due</span></div></div>
       <div class="card"><h3>When money is due</h3><p class="sub">Unpaid bills from all buyers, by due date.</p><div class="vbars" id="swhen"></div></div>
     </div>
     <div class="card">
@@ -303,7 +312,7 @@ button.drowb:hover{background:var(--bg2)}
       <div class="card"><h3>Payments received</h3><p class="sub">Latest first.</p><div class="pays" id="spays"></div></div>
     </div>
     <div class="card"><h3>Latest bills</h3><p class="sub">Tap a bill to see its items, mark it delivered or record a payment.</p><div class="due" id="sbills"></div></div>
-    <p class="foot">Your buyers, bills and payments are saved in your own database, and only your owner login can open them. <button class="lnk" id="sreload" type="button">Refresh</button></p>
+    <p class="foot">Your buyers, bills, payments and uploaded lists are saved in your own database, and only your owner login can open them. <button class="lnk" id="sreload" type="button">Refresh</button></p>
   </main>
 </section>
 
