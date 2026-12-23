@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Annapurna account demo (sample data)</title>
+<title>Annapurna buyer account demo (sample data)</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +189,7 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
 .vb .l{font-size:12.5px;line-height:1.25;color:var(--mu)}
 .sec .sub{color:var(--mu);font-size:14px}
 .sample{font-size:14px;font-weight:600;padding:9px 14px;line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -207,7 +208,6 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
   </div>
   <div class="lform">
     <form class="lcard" id="lf" novalidate autocomplete="off">
-      <div class="seg" role="group" aria-label="Who is logging in"><button type="button" data-r="buyer" aria-pressed="true">I'm a buyer</button><button type="button" data-r="seller" aria-pressed="false">Annapurna owner</button></div>
       <div><h2 id="lh">Buyer login</h2><p class="hint" id="lhint">Use the mobile number you gave Annapurna.</p></div>
       <label for="ph">Mobile number
         <div class="fld"><span>+91</span><input id="ph" name="demo-ph" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="98765 43210"></div>
@@ -275,33 +275,6 @@ tfoot td{font-weight:800;border-bottom:0;font-size:16px}
   </main>
 </section>
 
-<section id="seller" hidden>
-  <header><div class="hrow">
-    <div class="logo"><i><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 5 5 13 0 18-5-5-5-13 0-18z" fill="#F5E2CC"/><path d="M16 21v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M16 26c-4 0-7-2-8-6 4 0 7 2 8 6zM16 26c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#fff"/></svg></i><span>Annapurna<small>Owner dashboard</small></span></div>
-    <button class="lnk" id="sout" type="button">Log out</button>
-  </div></header>
-  <main>
-    <div class="srow">
-      <div class="hello"><h2>Who owes what</h2><p id="supd"></p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" id="upb" type="button">Upload a bill PDF</button><button class="btn sm" id="newb" type="button">+ Create buyer account</button></div>
-    </div>
-    <div class="snums" id="snums"></div>
-    <div class="top">
-      <div class="card"><h3>Owed by each buyer</h3><p class="sub">Biggest first. The red part is overdue.</p><div class="hbars" id="sowe"></div><div class="legend"><span><b style="background:var(--bad)"></b>Overdue</span><span><b style="background:#7A1F2B"></b>Not yet due</span></div></div>
-      <div class="card"><h3>When money is due</h3><p class="sub">Unpaid bills from all buyers, by due date.</p><div class="vbars" id="swhen"></div></div>
-    </div>
-    <div class="card">
-      <h3>Your buyers</h3>
-      <p class="sub">Tap a buyer to change their credit limit or credit days, reset their PIN, or turn their login off.</p>
-      <div class="blist" id="blist"></div>
-    </div>
-    <div class="top">
-      <div class="card"><h3>Payments coming up</h3><p class="sub">Unpaid bills from all buyers, earliest due date first.</p><div class="due" id="sdue"></div></div>
-      <div class="card"><h3>Payments received</h3><p class="sub">Latest first, as entered in Tally.</p><div class="pays" id="spays"></div></div>
-    </div>
-    <p class="foot">Bills and payments come in from Tally every morning, or you can upload a bill PDF. Sample buyers and figures, made up for this mock-up.</p>
-  </main>
-</section>
 
 <div class="shade" id="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shh" id="sheet"></div></div>
 <script>
@@ -430,7 +403,7 @@ const S = {screen: "login", role: "buyer", tab: "bills", filter: "all", bill: nu
 const save = () => {};
 function show(screen) {
   S.screen = screen; save();
-  $("login").hidden = screen !== "login"; $("dash").hidden = screen !== "dash"; $("seller").hidden = screen !== "seller";
+  $("login").hidden = screen !== "login"; $("dash").hidden = screen !== "dash"; if ($("seller")) $("seller").hidden = screen !== "seller";
   if (screen === "dash") { renderDash(); setTab(S.tab); }
   if (screen === "seller") renderSeller();
   window.scrollTo(0, 0);
@@ -469,207 +442,7 @@ function setRole(r) {
   $("lul").innerHTML = R.li.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join("");
   $("lhelp").hidden = r === "seller"; $("lerr").hidden = true;
 }
-document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) setRole(b.dataset.r); });
-
-// ---------- owner side (sample buyers, made up) ----------
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const newPin = () => String(1000 + Math.floor(Math.random() * 9000));
-const SB = [
-  {id: 1, name: BUYER.name, contact: "Sample manager", phone: "90000 00001", limit: BUYER.limit, days: BUYER.days, on: true, link: true},
-  {id: 2, name: "Sample Banquet Hall", contact: "Sample owner", phone: "90000 00002", limit: 100000, days: 15, on: true, dues: [["AN-1188", "2026-12-03", 41000], ["AN-1220", "2026-12-13", 45500]]},
-  {id: 3, name: "Example Hostel Mess", contact: "Sample warden", phone: "90000 00003", limit: 75000, days: 15, on: true, dues: [["AN-1205", "2026-12-08", 14250], ["AN-1244", "2026-12-21", 18500]]},
-  {id: 4, name: "Sample Dhaba and Restaurant", contact: "Sample owner", phone: "90000 00004", limit: 50000, days: 10, on: true, dues: [["AN-1233", "2026-12-17", 18400]]},
-  {id: 5, name: "Example Cafe", contact: "Sample manager", phone: "90000 00005", limit: 30000, days: 7, on: true, dues: []}
-];
-SB.forEach(b => { if (b.dues) b.dues = b.dues.map(([no, dt, amt]) => ({no, date: d(dt), amt})); });
-const SPAY = [["2026-12-15", "Example Cafe", 12600, "UPI"], ["2026-12-12", BUYER.name, 27070, "UPI"], ["2026-12-10", "Sample Dhaba and Restaurant", 16200, "Cash"], ["2026-12-09", "Sample Banquet Hall", 38000, "NEFT bank transfer"], ["2026-12-04", BUYER.name, 19360, "NEFT bank transfer"]];
-const SAMPLE_BILL = {no: "AN-1251", date: "2026-12-23", items: [["joha", 2], ["must", 1], ["toor", 20], ["sugar", 25]]};
-let nextId = 6, UB = null;
-
-function duesOf(b) {
-  const list = b.link ? unpaid.map(x => ({no: x.no, date: x.date, amt: x.total})) : b.dues;
-  return list.map(x => { const due = addDays(x.date, b.days); return {...x, due, left: dayDiff(due, TODAY)}; }).sort((a, c) => a.due - c.due);
-}
-function sumUp(b) {
-  const ds = duesOf(b), used = ds.reduce((s, x) => s + x.amt, 0), odAmt = ds.filter(x => x.left < 0).reduce((s, x) => s + x.amt, 0);
-  return {ds, used, odAmt, next: ds.find(x => x.left >= 0)};
-}
-const inDays = n => n === 0 ? "today" : "in " + n + " day" + (n === 1 ? "" : "s");
-const dueChip = x => x.left < 0 ? `<span class="chip bad">Overdue by ${-x.left} day${x.left === -1 ? "" : "s"}</span>` : x.left <= 3 ? `<span class="chip warn">Due ${inDays(x.left)}</span>` : `<span class="chip mu">Due ${fd(x.due, {day: "numeric", month: "short"})}</span>`;
-function statusChip(b, s) {
-  if (!b.on) return `<span class="chip mu">Login turned off</span>`;
-  if (s.odAmt) return `<span class="chip bad">${rs(s.odAmt)} overdue</span>`;
-  if (s.next && s.next.left <= 3) return `<span class="chip warn">${rs(s.next.amt)} due ${inDays(s.next.left)}</span>`;
-  if (s.next) return `<span class="chip mu">Next due ${fd(s.next.due, {day: "numeric", month: "short"})}</span>`;
-  return `<span class="chip ok">Nothing due</span>`;
-}
-function syncLinked() { const b = SB.find(x => x.link); BUYER.limit = b.limit; BUYER.days = b.days; calc(); }
-
-function renderSeller() {
-  syncLinked();
-  $("supd").textContent = `As of ${fdw(TODAY)}. Bills come in from Tally every morning, or you can upload a bill PDF yourself.`;
-  const all = SB.map(b => ({b, s: sumUp(b)}));
-  const total = all.reduce((t, x) => t + x.s.used, 0);
-  const odB = all.filter(x => x.s.odAmt), odAmt = odB.reduce((t, x) => t + x.s.odAmt, 0);
-  const week = all.flatMap(x => x.s.ds).filter(x => x.left >= 0 && x.left <= 7);
-  const rec = SPAY.filter(p => p[0].startsWith("2026-12")).reduce((t, p) => t + p[2], 0);
-  $("snums").innerHTML = [
-    ["To collect", rs(total), `from ${all.filter(x => x.s.used).length} buyers`, ""],
-    ["Overdue", rs(odAmt), `${odB.length} buyer${odB.length === 1 ? "" : "s"} late`, "bad"],
-    ["Due in next 7 days", rs(week.reduce((t, x) => t + x.amt, 0)), `${week.length} bill${week.length === 1 ? "" : "s"}`, ""],
-    ["Received in December", rs(rec), "so far", ""]
-  ].map(([l, v, s, c]) => `<div class="${c}"><span class="l">${l}</span><span class="big">${v}</span><span class="s">${s}</span></div>`).join("");
-  const mx = Math.max(1, ...all.map(x => x.s.used)), w = n => (n / mx * 100).toFixed(2) + "%";
-  $("sowe").innerHTML = all.slice().sort((a, c) => c.s.used - a.s.used).map(({b, s}) => `<div class="hb"><div class="t"><span>${esc(b.name)}</span><b>${rs(s.used)}</b></div><div class="bar" role="img" aria-label="${rs(s.used)} owed, ${rs(s.odAmt)} overdue"><i class="o" style="width:${w(s.odAmt)}"></i><i class="u" style="width:${w(s.used - s.odAmt)}"></i></div></div>`).join("");
-  const allDs = all.flatMap(x => x.s.ds), sum = f => allDs.filter(f).reduce((t, x) => t + x.amt, 0);
-  const grp = [["Overdue", sum(x => x.left < 0), "bad"], ["Next 7 days", sum(x => x.left >= 0 && x.left <= 7), ""], ["8 to 14 days", sum(x => x.left > 7 && x.left <= 14), ""], ["Later", sum(x => x.left > 14), ""]];
-  const gmx = Math.max(1, ...grp.map(g => g[1])), short = n => n >= 1e5 ? "₹" + (n / 1e5).toFixed(2) + "L" : n >= 1000 ? "₹" + Math.round(n / 1000) + "k" : rs(n);
-  $("swhen").innerHTML = grp.map(([l, v, c]) => `<div class="vb ${c}"><span class="v">${short(v)}</span><span class="col"><i style="height:${(v / gmx * 100).toFixed(2)}%" role="img" aria-label="${l}: ${rs(v)}"></i></span><span class="l">${l}</span></div>`).join("");
-  $("blist").innerHTML = all.map(({b, s}) => {
-    const pct = n => Math.min(100, n / b.limit * 100).toFixed(2) + "%";
-    return `<button class="brow" type="button" data-id="${b.id}">
-      <span><span class="n">${esc(b.name)}</span><span class="p">${esc(b.contact)} · +91 ${esc(b.phone)}</span></span>
-      <span class="mini"><span>${rs(s.used)} used of ${rs(b.limit)} · ${b.days} days credit</span><span class="bar"><i class="o" style="width:${pct(s.odAmt)}"></i><i class="u" style="width:${pct(s.used - s.odAmt)}"></i></span></span>
-      <span>${statusChip(b, s)}</span></button>`;
-  }).join("");
-  const ups = all.flatMap(({b, s}) => s.ds.map(x => ({...x, who: b.name}))).sort((a, c) => a.due - c.due);
-  $("sdue").innerHTML = ups.map(x => `<div class="drow"><div><div class="a">${rs(x.amt)}</div><div class="d">${esc(x.who)} · bill ${esc(x.no)} · due ${fdw(x.due)}</div></div>${dueChip(x)}</div>`).join("") || `<p class="sub">Nothing to collect.</p>`;
-  $("spays").innerHTML = SPAY.map(([dt, who, amt, mode]) => `<div class="pay"><div><div><b>${fd(d(dt))}</b> · ${esc(who)}</div><div class="d">${mode}</div></div><div class="a">${rs(amt)}</div></div>`).join("");
-}
-
-function sheet(html, focusId) { S.bill = null; $("sheet").innerHTML = html; $("shade").hidden = false; ($(focusId) || $("close")).focus(); }
-const head = (t, s) => `<div class="shd"><div><h3 id="shh">${t}</h3>${s ? `<p class="sub">${s}</p>` : ""}</div><button class="x" type="button" id="close" aria-label="Close">×</button></div>`;
-
-function manage(id, msg = "") {
-  const b = SB.find(x => x.id === id); if (!b) return; const s = sumUp(b);
-  sheet(head(esc(b.name), `${esc(b.contact)} · +91 ${esc(b.phone)}`) + `
-    <div class="facts"><div><span>Credit used</span><b>${rs(s.used)}</b></div><div><span>Credit left</span><b>${rs(b.limit - s.used)}</b></div><div><span>Overdue</span><b>${rs(s.odAmt)}</b></div><div><span>Login</span><b>${b.on ? "On" : "Turned off"}</b></div></div>
-    <form class="fgrid" id="ef" data-id="${b.id}" novalidate>
-      <div class="two">
-        <label for="eLimit">Credit limit<div class="fld"><span>₹</span><input id="eLimit" inputmode="numeric" value="${b.limit}"></div></label>
-        <label for="eDays">Credit days<div class="fld"><input id="eDays" inputmode="numeric" value="${b.days}"><span>days</span></div></label>
-      </div>
-      <span class="otpnote">Each bill is due this many days after its bill date. Changing it moves the due dates of this buyer's unpaid bills too.</span>
-      <p class="err" id="eerr" hidden></p>
-      <button class="btn" type="submit">Save changes</button>
-      ${msg ? `<p class="okmsg">${msg}</p>` : ""}
-    </form>
-    <div class="sec"><h4>PIN</h4><p class="sub">If the buyer forgets their PIN, make a new one and tell them. Their old PIN stops working.</p><div id="pinout"></div><button class="btn ghost" type="button" id="rpin">Reset PIN</button></div>
-    <div class="sec"><h4>Login</h4><p class="sub">${b.on ? "Turn off their login if they stop buying from you. Their bills stay saved." : "Their login is off. Turn it on to let them see their account again."}</p><button class="btn ghost" type="button" id="tog">${b.on ? "Turn off login" : "Turn login back on"}</button></div>
-    <div class="sec"><h4>Unpaid bills</h4>${s.ds.map(x => `<div class="drow"><div><div class="a">${rs(x.amt)}</div><div class="d">Bill ${esc(x.no)} · billed ${fd(x.date, {day: "numeric", month: "short"})} · due ${fdw(x.due)}</div></div>${dueChip(x)}</div>`).join("") || `<p class="sub">None.</p>`}
-      ${b.link ? `<button class="btn ghost" type="button" id="asbuyer">See what this buyer sees</button>` : ""}</div>`);
-}
-function saveBuyer(f) {
-  const id = +f.dataset.id, b = SB.find(x => x.id === id);
-  const lim = +$("eLimit").value.replace(/\D/g, ""), days = +$("eDays").value.replace(/\D/g, "");
-  if (!lim || !days || days > 90) { $("eerr").textContent = "Enter a credit limit above zero and credit days from 1 to 90."; $("eerr").hidden = false; return; }
-  b.limit = lim; b.days = days; renderSeller(); manage(id, `Saved. Bills are now due ${days} days after the bill date.`);
-}
-
-function create() {
-  sheet(head("Create buyer account", "Fill this in once. The buyer then logs in with their mobile number and PIN.") + `
-    <form class="fgrid" id="cf" novalidate autocomplete="off">
-      <p class="otpnote">Demo only: use made-up details. Nothing here is saved or sent.</p>
-      <label for="cName">Business name<div class="fld"><input id="cName" autocomplete="off" placeholder="Hotel, restaurant or caterer"></div></label>
-      <label for="cTally">Name in Tally<div class="fld"><input id="cTally" autocomplete="off" placeholder="Their ledger name in Tally"></div><span class="otpnote">So their bills from Tally go into this account.</span></label>
-      <div class="two">
-        <label for="cContact">Contact person<div class="fld"><input id="cContact" autocomplete="off"></div></label>
-        <label for="cPhone">Mobile number<div class="fld"><span>+91</span><input id="cPhone" inputmode="numeric" maxlength="10" autocomplete="off"></div></label>
-      </div>
-      <div class="two">
-        <label for="cLimit">Credit limit<div class="fld"><span>₹</span><input id="cLimit" inputmode="numeric" value="50000"></div></label>
-        <label for="cDays">Credit days<div class="fld"><input id="cDays" inputmode="numeric" value="15"><span>days</span></div></label>
-      </div>
-      <div><b style="font-size:15px">Login PIN</b><div class="pinbox" style="margin-top:6px"><b id="cpinv">${newPin()}</b><button class="lnk" type="button" id="cpin">Make a new PIN</button></div></div>
-      <p class="err" id="cerr" hidden></p>
-      <button class="btn" type="submit">Create account</button>
-    </form>`, "cName");
-}
-function createBuyer() {
-  const v = id => $(id).value.trim(), phone = v("cPhone").replace(/\D/g, ""), lim = +v("cLimit").replace(/\D/g, ""), days = +v("cDays").replace(/\D/g, "");
-  const err = !v("cName") ? "Enter the business name." : phone.length !== 10 ? "Enter a 10-digit mobile number." : !lim ? "Enter a credit limit." : !days || days > 90 ? "Enter credit days from 1 to 90." : "";
-  if (err) { $("cerr").textContent = err; $("cerr").hidden = false; return; }
-  const pin = $("cpinv").textContent;
-  const b = {id: nextId++, name: v("cName"), tally: v("cTally") || v("cName"), contact: v("cContact") || "No contact name", phone: phone.slice(0, 5) + " " + phone.slice(5), limit: lim, days, on: true, dues: []};
-  SB.push(b); renderSeller();
-  sheet(head("Account created", esc(b.name)) + `
-    <p style="margin-top:14px">Give the buyer these details so they can log in:</p>
-    <div class="facts"><div><span>Mobile number</span><b>+91 ${esc(b.phone)}</b></div><div><span>PIN</span><b>${pin}</b></div><div><span>Credit limit</span><b>${rs(lim)}</b></div><div><span>Credit days</span><b>${days} days</b></div></div>
-    <p class="otpnote">Their bills show up as soon as Tally has a bill in their name, or when you upload one. In the real version, these details could go to the buyer on WhatsApp.</p>
-    <button class="btn" type="button" id="done" style="margin-top:16px">Done</button>`, "done");
-}
-
-function upload() {
-  const opts = SB.filter(b => b.on).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
-  sheet(head("Upload a bill", "Pick the buyer, then choose the bill PDF from Tally.") + `
-    <div class="fgrid">
-      <label for="ubuyer">Buyer<div class="fld"><select id="ubuyer" style="border:0;background:transparent;color:inherit;width:100%;font:inherit;font-size:17px;padding:12px 0;outline:0">${opts}</select></div></label>
-      <label for="ufile">Bill PDF<div class="fld"><input id="ufile" type="file" accept="application/pdf,.pdf" style="font-size:15px;letter-spacing:0"></div></label>
-      <button class="btn ghost" type="button" id="sample">No PDF handy? Use a sample bill</button>
-      <p class="otpnote">In this demo, any file you choose is read as the same sample bill. Nothing is uploaded and the file never leaves your phone.</p>
-    </div>`, "ubuyer");
-}
-function readBill(name) {
-  const b = SB.find(x => x.id === +$("ubuyer").value); if (!b) return;
-  sheet(head("Reading the bill", esc(name)) + `<div class="fgrid"><div class="bar"><i class="u" id="prog" style="width:5%;transition:width 1.2s"></i></div><p class="sub">Finding the bill number, date, items and total.</p></div>`);
-  requestAnimationFrame(() => requestAnimationFrame(() => { const p = $("prog"); if (p) p.style.width = "100%"; }));
-  setTimeout(() => { if ($("prog")) check(b); }, 1400);
-}
-function check(b) {
-  const lines = SAMPLE_BILL.items.map(([c, q]) => { const [n, u, r] = P[c]; return {c, n, u, r, q, amt: r * q}; }), tot = lines.reduce((t, l) => t + l.amt, 0);
-  UB = {b, lines};
-  sheet(head("Check the bill", `Fix anything that was read wrong, then add it to ${esc(b.name)}'s account.`) + `
-    <form class="fgrid" id="uf" novalidate>
-      <div class="two">
-        <label for="uno">Bill number<div class="fld"><input id="uno" value="${SAMPLE_BILL.no}"></div></label>
-        <label for="udate">Bill date<div class="fld"><input id="udate" type="date" value="${SAMPLE_BILL.date}"></div></label>
-      </div>
-      <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>${lines.map(l => `<tr><td>${l.n}<br><small class="sub">${l.u}</small></td><td class="r">${l.q}</td><td class="r">${rs(l.r)}</td><td class="r">${rs(l.amt)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3">Total</td><td class="r">${rs(tot)}</td></tr></tfoot></table>
-      <div class="facts"><div><span>This buyer's credit days</span><b>${b.days} days</b></div><div><span>Payment due</span><b id="udue"></b></div></div>
-      <p class="err" id="uerr" hidden></p>
-      <button class="btn" type="submit">Add to ${esc(b.name)}'s account</button>
-    </form>`, "uno");
-  updDue();
-}
-function updDue() { const v = $("udate")?.value; if (!v || !UB || !$("udue")) return; $("udue").textContent = fdw(addDays(d(v), UB.b.days)); }
-function confirmBill() {
-  const no = $("uno").value.trim(), dt = $("udate").value;
-  if (!no || !dt) { $("uerr").textContent = "Enter the bill number and the bill date."; $("uerr").hidden = false; return; }
-  const {b, lines} = UB, tot = lines.reduce((t, l) => t + l.amt, 0);
-  if (b.link) { BILLS.unshift([no, dt, null, null, lines.map(l => [l.c, l.q])]); BILLS.sort((a, c) => c[1].localeCompare(a[1])); calc(); }
-  else b.dues.push({no, date: d(dt), amt: tot});
-  renderSeller();
-  sheet(head("Bill added", esc(b.name)) + `
-    <div class="facts"><div><span>Bill</span><b>${esc(no)}</b></div><div><span>Amount</span><b>${rs(tot)}</b></div><div><span>Bill date</span><b>${fdw(d(dt))}</b></div><div><span>Payment due</span><b>${fdw(addDays(d(dt), b.days))}</b></div></div>
-    <p class="otpnote">The buyer can see this bill in their account now, with each item.</p>
-    <button class="btn" type="button" id="done" style="margin-top:16px">Done</button>`, "done");
-}
-
-$("sheet").addEventListener("submit", e => {
-  e.preventDefault();
-  if (e.target.id === "ef") saveBuyer(e.target);
-  if (e.target.id === "cf") createBuyer();
-  if (e.target.id === "uf") confirmBill();
-});
-$("sheet").addEventListener("click", e => {
-  const t = e.target.closest("button"); if (!t) return;
-  const ef = $("ef"), id = ef ? +ef.dataset.id : 0;
-  if (t.id === "rpin") $("pinout").innerHTML = `<div class="pinbox"><span>New PIN to give the buyer</span><b>${newPin()}</b></div>`;
-  if (t.id === "tog") { const b = SB.find(x => x.id === id); b.on = !b.on; renderSeller(); manage(id, b.on ? "Login turned back on." : "Login turned off."); }
-  if (t.id === "asbuyer") { closeBill(); setRole("buyer"); show("dash"); }
-  if (t.id === "cpin") $("cpinv").textContent = newPin();
-  if (t.id === "done") closeBill();
-  if (t.id === "sample") readBill("Sample bill.pdf");
-});
-$("sheet").addEventListener("change", e => {
-  if (e.target.id === "ufile" && e.target.files && e.target.files[0]) readBill(e.target.files[0].name);
-  if (e.target.id === "udate") updDue();
-});
-$("sheet").addEventListener("input", e => { if (e.target.id === "udate") updDue(); });
-$("blist").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) manage(+b.dataset.id); });
-$("newb").addEventListener("click", create);
-$("upb").addEventListener("click", upload);
-$("sout").addEventListener("click", () => show("login"));
+document.querySelector(".seg")?.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) setRole(b.dataset.r); });
 
 setRole("buyer");
 show("login");
